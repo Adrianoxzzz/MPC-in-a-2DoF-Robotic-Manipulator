@@ -1,0 +1,2414 @@
+%===========PAQUETES============%
+
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{titlesec}
+\usepackage{setspace}
+\setstretch{1.1}
+\usepackage{tocloft}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{physics}
+\usepackage{mathrsfs}
+\usepackage{rotating}
+\usepackage{mathtools}  
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newfloat}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[round,sort&compress]{natbib}
+%========= Configuracion de referencias===========%
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,    % Color para enlaces normales (negro)
+	citecolor=black,   % Color para citas (negro)
+	urlcolor=blue,     % Color para URLs (azul)
+	linkbordercolor=white, % Borde para enlaces (transparente)
+	citebordercolor=white,
+	urlbordercolor=white
+}
+
+\captionsetup[figure]{
+	font=footnotesize,    % Tamaño del texto de la descripción
+	labelfont=footnotesize  % Tamaño del texto "Figura X:" (normal)
+}
+\captionsetup[table]{
+	font=footnotesize,    % Tamaño del texto de la descripción
+	labelfont=footnotesize  % Tamaño del texto "Figura X:" (normal)
+}
+
+% Comando para referencias a ecuaciones azules
+\newcommand{\eqrefblue}[1]{{\hypersetup{linkcolor=blue}\eqref{#1}}}
+
+% Comando para referencias a figuras azules
+\newcommand{\figrefblue}[1]{{\hypersetup{linkcolor=blue}\ref{#1}}}
+
+\newcommand{\secrefblue}[1]{%
+	{\hypersetup{linkcolor = blue}\ref{#1}}%
+}
+
+
+%========Declaraciones y otros==================%
+\numberwithin{equation}{section}
+\DeclareFloatingEnvironment[
+fileext=loa,
+listname=Lista de Anexos,
+name=Anexo,
+placement=h
+]{anexo}
+\addto\captionsspanish{
+	\renewcommand{\listtablename}{Índice de tablas}
+	\renewcommand{\tablename}{Tabla} 
+}
+\newtheorem{theorem}{Teorema}[section]
+\newcommand{\mcV}{\mathcal{V}}
+\newcommand{\mcX}{\mathcal{X}}
+\newcommand{\mcU}{\mathcal{U}}
+\newcommand{\mpc}{\textsc{mpc}}
+\newcommand{\dof}{\textsc{dof}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+%=================Configuración de fuente===============%
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\fontfamily{phv}\bfseries\Large}{\thesection}{1em}{}
+\titleformat{\subsection}{\fontfamily{phv}\bfseries\large}{\thesubsection}{1em}{}
+
+%=================Personalización del índice======================%
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{6pt}
+
+
+\begin{document}
+	%==============Portada===============%
+	\pagenumbering{Roman}
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\centering
+		\textbf{\Large UNIVERSIDAD TECNOLÓGICA DE LA HABANA \\ JOSÉ ANTONIO ECHEVERRÍA}
+		
+		\vspace{1cm}
+		\includegraphics[width=0.15\textwidth]{Logo.png}
+		\vspace{1cm}
+		
+		\textbf{\Large FACULTAD DE INGENIERÍA AUTOMÁTICA Y BIOMÉDICA} \\  
+		\vspace{2cm}
+		
+		{\Huge \textbf{“Reducción del Consumo Energético en Robots de 2 GDL mediante Control Predictivo Basado en Modelo (MPC)”}}
+		
+		\vspace{1.5cm}
+		
+		\textbf{\Large TRABAJO DE DIPLOMA PARA OPTAR POR EL TÍTULO DE \\ INGENIERO AUTOMÁTICO}
+		
+		\vspace{2cm}
+		
+		\begin{center}
+			\textbf{\Large Autor:} \\ \Large Adriano Alberto Spinola Olivares \\
+			\vspace{1cm}
+			\textbf{Tutora:} \\ Dra. Ing. Ana Isabel González Santos
+		\end{center}
+		
+		\vfill
+		\textbf{\Large CUJAE, JUNIO DE 2025}
+	\end{titlepage}
+	
+	% Páginas preliminares
+	\newpage
+	\thispagestyle{empty}
+	\vspace*{\fill}
+	\begin{center}
+		\textit{Al incesante apoyo de mi familia, al respeto y amor incondicional que han brindado a lo largo del trayecto universitario. Haber llegado hasta aquí es gracias a ustedes.}
+	\end{center}
+	\vfill
+	\clearpage
+	
+	% Título centrado y en negrita
+	\begin{center}
+		\textbf{\Large DECLARACIÓN DE AUTORIDAD}
+	\end{center}
+	
+	% Espaciado 1.5 y texto justificado
+	\begin{spacing}{1.5}
+		\noindent Por este medio doy a conocer que soy autor único de este trabajo de diploma y autorizo a la Universidad Tecnológica de La Habana “José Antonio Echeverría”, a que haga del mismo el uso que estime pertinente.
+	\end{spacing}
+	
+	% Espacio para firmas alineadas
+	\vspace{2cm}
+	
+	\begin{tabular}{@{}p{0.5\textwidth}@{}}
+		\hrulefill \\
+		\centering  Adriano Alberto Spinola Olivares \\
+		\smallskip
+		\textit{(Firma del autor)}
+	\end{tabular}
+	
+	\vspace{1.5cm}
+	
+	\begin{tabular}{@{}p{0.5\textwidth}@{}}
+		\hrulefill \\
+		\centering Tutora: Dr. Ing. Ana Isabel González Santos \\
+		\smallskip
+		\textit{(Firma de la tutora)}
+	\end{tabular}
+	
+	% Fecha alineada a la derecha
+	\begin{flushright}
+		\vspace{1cm}
+		La Habana, \underline{\hspace{3cm}} de \underline{\hspace{2cm}} de 20\underline{\hspace{1cm}}
+	\end{flushright}
+	
+	\clearpage
+	
+	% Secciones que SÍ aparecerán en el índice
+	\addcontentsline{toc}{section}{Agradecimientos} % Manual para sección sin número
+	\section*{Agradecimientos}
+	=======ADD TEXT=======
+	\newpage
+	\addcontentsline{toc}{section}{Resumen}
+	\section*{Resumen} %==========AGREGAR===========%
+	
+	La robótica juega un papel fundamental en la actualidad, impulsando avances en diversos sectores industriales. Su desarrollo permite automatizar tareas, mejorar la precisión y optimizar la producción. Sin embargo, el consumo energético de los robots representa un desafío importante, ya que su eficiencia afecta la sostenibilidad y el impacto ambiental. El objetivo principal del presente  trabajo de tesis es la obtención del modelo dinámico para un manipulador con dos grados de libertad, con la finalidad de ser empleado como herramienta para la creación de un controlador predictivo basado en modelo que dictará las acciones de control actuantes sobre el manipulador para minimizar el consumo energético del mismo. Se propone una metodología de trabajo que va desde el modelo del manipulador robótico, viajando por la obtención de su modelo cinemático y dinámico hasta la confección del controlador basado en modelo con fines energéticos. Se obtienen resultados prometedores, donde los costos se reducen drásticamente en comparación con controladores convencionales.
+	\vspace{0.5cm}
+	
+	\indent \textbf{Palabras clave:} Robótica, Control Predictivo, Eficiencia Energética, Modelado Dinámico, Optimización de Torque.
+	\vspace{0.5cm}
+	
+	\indent \textbf{Abstract:} Robotics plays a fundamental role today, driving advancements in various industrial sectors. Its development allows for task automation, improved precision, and optimized production. However, the energy consumption of robots represents a significant challenge, as their efficiency impacts sustainability and environmental effects. The main objective of this thesis is to obtain the dynamic model for a two-degree-of-freedom manipulator, intended to serve as a tool for creating a model-based predictive controller. This controller will dictate the control actions acting on the manipulator to minimize its energy consumption. A work methodology is proposed, starting with the robotic manipulator model, going through the acquisition of its kinematic and dynamic models, and culminating in the development of a model-based controller with energy efficiency purposes. Promising results are obtained, where costs are drastically reduced compared to conventional controllers.
+	\vspace{0.5cm}
+	
+	\indent \textbf{Keywords:} Robotics, Predictive Control, Energy Efficiency, Dynamic Modeling, Torque Optimization.
+	
+	\newpage
+	
+	%==========Índice general==================%
+	
+	\tableofcontents
+	\clearpage
+	
+	%==========Indice de figuras=============%
+	\listoffigures
+	\clearpage
+	
+	%==========Indice de Tablas==============%
+	\listoftables
+	\clearpage
+	
+	% ========== Introducción ==========%
+	
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	\addcontentsline{toc}{section}{Introducción} 
+	\section*{Introducción}
+	
+	En las últimas décadas, el desarrollo de sistemas robóticos ha experimentado un crecimiento exponencial, impulsado por la demanda de automatización en múltiples sectores industriales. Entre estos sistemas, los manipuladores robóticos han adquirido un papel crucial, permitiendo la ejecución de tareas de alta precisión en entornos como manufactura, ensamblaje, cirugía robótica y exploración espacial. Sin embargo, a medida que estas tecnologías avanzan, también surgen nuevos desafíos, siendo uno de los más relevantes la eficiencia energética en la operación de estos dispositivos.\\
+	\indent El estudio de la robótica se centra en el deseo de sintetizar algunos aspectos de la función humana mediante el uso de mecanismos, sensores, actuadores y computadoras. Evidentemente, esto representa una tarea monumental, que sin duda requiere una multitud de ideas provenientes de diversas disciplinas "clásicas" \citep{Robotics2005}.\\
+	\indent Existe una creciente necesidad de sistemas robóticos energéticamente eficientes, tanto en el ámbito de los robots industriales como en el de las plataformas robóticas móviles. Los robots industriales deben ser eficientes en el consumo de energía debido al alto costo de la misma y a la demanda de procesos industriales sostenibles. Por otro lado, las plataformas robóticas móviles (por ejemplo, robots domésticos) necesitan optimizar su consumo energético porque deben transportar una fuente de almacenamiento de energía, como una batería. El desafío radica en reducir el consumo energético de los sistemas robóticos sin comprometer su rendimiento.\\
+	\indent Hoy en día, casi ningún robot industrial tiene movimientos optimizados, y se ha prestado poca atención a la mejora de la eficiencia mediante la optimización del movimiento robótico. La mayoría de las optimizaciones solo buscan mejorar la tasa de producción. Existen ejemplos de optimización del consumo energético para varios robots cooperativos dentro de una célula robótica que se presentan en \citep{Cell}, pero no se encuentran muchas más investigaciones.\\
+	\indent El consumo energético de los manipuladores robóticos no solo afecta su autonomía y costos operativos, sino que también impacta la sostenibilidad en los procesos industriales. La necesidad de diseñar estrategias de control más eficientes ha llevado al desarrollo de algoritmos avanzados capaces de optimizar las acciones de control. Estos enfoques permiten minimizar el uso excesivo de energía, optimizando el torque aplicado en los actuadores y reduciendo pérdidas innecesarias.\\
+	\indent El presente estudio pretende ampliar los conocimientos ya existentes en el mundo de la robótica, pero centrándose en una temática que aún no se encuentra totalmente estudiada, la optimización energética y la búsqueda de la sostenibilidad en los proyectos robóticos.
+	
+	\subsubsection*{Estado del arte. Antecedentes y actualidad en el control de manipuladores centrado en optimización energética}
+	
+	En \citep{Springer} se plantea el surgimiento de los manipuladores robóticos modernos, los cuales se remontan a finales de la década de 1940, cuando se desarrollaron brazos servo-asistidos en sistemas de manipulación maestro-esclavo para proteger a los técnicos que manejaban materiales nucleares. Desde entonces, los avances en este campo han continuado hasta la actualidad. Sin embargo, en la década de 1960, la actividad académica y comercial en robótica era muy limitada. El primer trabajo académico significativo fue la tesis de H. A. Ernst, en 1961, en MIT, donde utilizó un brazo esclavo equipado con sensores táctiles bajo control computarizado. Su objetivo era utilizar la información de los sensores táctiles para guiar el movimiento del brazo.\\
+	\indent Uno de los primeros acercamientos que unificaron la robótica al control predictivo fue planteado por \citep{Clarke1988} en 1988, donde da solución a una problemática sencilla, siendo el objeto de estudio un manipulador robótico de un grado de libertad.\\
+	\indent Luego, a pesar de que la década de 1990-2000 no fue significativa en avances, en 2004 \citep{Camacho2004} plantea las primeras aplicaciones del control predictivo concluyendo para la fecha de publicación que: “el control predictivo es muy difícil de implementar en tiempo real para procesos no lineales, híbridos o procesos muy rápidos” siendo este el caso de estudio.\\
+	\indent En 2015, \citep{NonMPC} plantea un acercamiento general no lineal al problema del control energético eficiente.\\
+	\indent En 2020, \citep{MPCLin}, plantea la implementación de un controlador predictivo a un sistema linealizado de un manipulador robótico planar con dos grados de libertad, con resultados positivos alcanzándose los ángulos deseados en cortos períodos de tiempo pero sin considerar la optimización energética.\\
+	\indent En 2024, \citep{MPCFuz}, toman los análisis anteriormente mencionados y compara los resultados obtenidos con el controlador predictivo basado en modelo a un controlador basado en lógica difusa, concluyendo que el controlador predictivo supera contundentemente los resultados obtenidos por el controlador difuso.\\
+	\indent En 2025, \citep{Localred2025} plantean la posibilidad de reducción del consumo energético en manipuladores robóticos empleando el método de reducción local. En su articulo hacen referencia al control predictivo como otro posible método viable para la reducción del consumo energético.
+	
+	\subsubsection*{Problema a resolver}
+	
+	Desarrollar un controlador predictivo basado en modelo para un manipulador robótico no-planar con dos uniones revolutivas que permita disminuir el consumo energético del sistema regulando los torques aplicados sin crear afectaciones en la precisión y robustez del brazo.
+	
+	\subsubsection*{Objeto de estudio}
+	
+	Control predictivo basado en modelo aplicado a la robótica enfocado en la optimización energética.
+	
+	\subsubsection*{Campo de acción}
+	
+	Control predictivo basado en modelo aplicado a la robótica en manipulador robótico con dos grados de libertad.
+	
+	\subsubsection*{Objetivo general}
+	
+	Diseñar un controlador predictivo basado en modelo para un manipulador robótico no-planar con dos uniones revolutivas para optimización energética.
+	
+	\subsubsection*{Objetivos específicos}
+	
+	\begin{itemize}
+		\item Modelar matemáticamente la cinemática del manipulador y las ecuaciones que describen su movimiento
+		\item Obtener el modelo dinámico del manipulador linealizado a través de metodologías iterativas y validarlo.
+		\item Determinar los principales escenarios donde se debe desempeñar el manipulador.
+		\item Diseñar un controlador predictivo basado en modelo con la finalidad de optimizar el sistema en términos energéticos y de precisión.
+	\end{itemize}
+	
+	\subsubsection*{Hipótesis}
+	
+	Es posible el desarrollo de un controlador predictivo basado en modelo que optimice el comportamiento del manipulador róbotico de dos grados de libertad sin afectar al sistema en términos de robustez y precisión.
+	
+	\subsubsection*{Posibles métodos de trabajo}
+	
+	Se emplean los siguientes métodos durante la realización de la investigación:
+	\begin{itemize}
+	\item Análisis y síntesis: se utilizó para analizar la bibliografía, la situación problema y determinar posibles variantes de solución.
+	\item Hipotético – deductivo: permitió, a partir del problema, determinar el camino de solución, seleccionar la estructura del modelo y controlador y elaborar conclusiones sobre la factibilidad de utilización.
+	\item Inducción – deducción: permitió, a partir del estudio de las características del sistema, analizar qué variables deben ser modeladas y qué es necesario hacer para obtener el modelo dinámico.
+	\item Histórico – lógico: se empleó en el análisis de la bibliografía para elaborar los antecedentes en la implementación del control predictivo en la robótica, y principalmente centrado en la reducción de gastos energéticos y con ello económicos.
+	\item Matemáticos: se utilizó en la elaboración del modelo dinámico y el controlador predictivo.
+	\item Empíricos: se empleó el criterio de expertos al tener en cuenta los valores límites y pesos implementados en el controlador, además de la simulación para resolver y validar el modelo obtenido a través del software MatLab® versión R2015a.
+	\end{itemize}
+	
+	\subsubsection*{Materiales y recursos utilizados}
+	
+	Para el trabajo se emplea una laptop con procesador Core i5, con 8GB de memoria RAM, 256GB de almacenamiento en disco duro y sistema operativo Windows 11 Pro.\\
+	\indent En dicha PC se encuentran instalados los softwares empleados en el proyecto, MatLab®, Coppelia.Sim y Visual Studio Code. Además se encuentra toda la bibliografía actualizada.
+	
+	\subsubsection*{Aportes prácticos esperados}
+	
+	La metodología empleada queda totalmente a la mano de la comunidad científica con el fin de ser empleado en profundizar en el estudio y ampliar sus posibilidades a diferentes configuraciones de manipuladores con mayor o igual nivel de complejidad técnica.
+	
+	\subsubsection*{Impacto}
+	
+	El desarrollo de este proyecto simboliza un impacto significativo en la comunidad científica abriendo nuevos horizontes en el campo del control de manipuladores robóticos, llevando a proyectos donde la sostenibilidad sea premisa.
+	
+	\subsubsection*{Viabilidad}
+	
+	El proyecto de investigación cumple con todos los aspectos para ser reconocido como viable técnicamente ya que se cuenta con los medios físicos, tecnológicos y humanos para su desarrollo. Además, es viable desde el punto de vista económico y financiero, ya que se cuenta con los recursos necesarios para realizarlo. No influye de forma negativa en el medio ambiente. Tiene viabilidad política y jurídica ya que el objeto del proyecto está en correspondencia con la política de la organización, no se contrapone a principios políticos, no implica el incumplimiento de las normas jurídicas (leyes, decretos, resoluciones, disposiciones, reglamentos, entre otros) y no obliga a cambios o modificaciones que resulten inconvenientes para mantener la legalidad en la organización. Tiene viabilidad socio cultural y psicoperceptual ya que da respuesta a los intereses de la sociedad científica de incorporar nuevos métodos para el modelado de los sistemas. No afecta los objetivos de la formación cultural y no genera impactos psicológicos negativos.
+	
+	\subsection*{Distribución de capítulos}
+	\subsubsection*{Capítulo 1: Fundamentos físico-matemáticos de la cinemática y dinámica del robot.}
+	
+	En el capítulo 1 se hace referencia a los conceptos físico-matemáticos relacionados a la obtención del modelo cinemático y dinámico en robots, conceptos fundamentales del control predictivo basado en modelo para manipuladores robóticos, y expresiones que caracterizan el consumo energético en la robótica de manipuladores los cuales serán empleados para dar solución al problema. Se describen las estructuras de estos conceptos, las formas de obtenerlos, así como las ventajas de los mismos.
+	
+	\subsubsection*{Capítulo 2: Descripción y desarrollo del caso objeto de estudio. Obtención del Modelo Dinámico.}
+	
+	En el capítulo 2 se implementa la metodología para la obtención de un modelo dinámico de caja blanca. Se trabaja desde la conceptualización, formalización, parametrización, resolución y validación del modelo obtenido.
+	
+	\subsubsection*{Capítulo 3: Síntesis de Controlador predictivo Robot 2 GDL MPC}
+	
+	En el capítulo 3 se confecciona el controlador predictivo basado en modelo (MPC) que será protagonista en la optimización del sistema. Durante el capítulo se pondrá a prueba el controlador diseñado en diversos escenarios que viajan desde el control de precisión, pasando por la robustez del control diseñado y finalizando con la optimización energética del sistema.
+	
+	\newpage
+	\addcontentsline{toc}{section}{Capítulo 1: Fundamentos físico-matemáticos de la cinemática y dinámica del robot.}
+	\section*{Capítulo 1} 
+	\section*{Fundamentos físico-matemáticos de la cinemática y dinámica del robot}
+	\setcounter{section}{1}
+	\setcounter{subsection}{0}
+	\subsection{Cinemática de manipuladores robóticos}
+	\subsubsection{Parámetros de Denahavit-Hertenberg}
+	
+	El Método de Denavit-Hartenberg, también conocido como método de obtención de parámetros DH, es un método que ha sido ampliamente utilizado para la descripción de las articulaciones de un manipulador robótico en el espacio. Los ingenieros Jacques Denavit y Richard S. Hartenberg en \citep{Denavit1955} lograron describir los pares articulación-unión de un manipulador robótico, sin importar el número de grados de libertad del mismo, a través de cuatro parámetros fundamentales, dos de ellos describen las articulaciones y los otros dos describirán las uniones\footnote{Al referirnos a unión nos referiremos al elemento que unifica dos articulaciones en el manipulador.} entre ellas. Para todo manipulador robótico tres de estas magnitudes serán constantes en cada par y una de ellas será variable. Para describir las uniones el primero de estos parámetros es el desfase de la unión ($d_i$), este parámetro define la longitud a lo largo del eje de movimiento entre dos líneas perpendiculares comunes, mientras que el segundo parámetro es el ángulo de la unión ($\theta_i$) el cual se puede describir como el ángulo sobre el eje de movimiento entre dos líneas perpendiculares comunes. La descripción de las articulaciones se realiza igualmente con dos parámetros característicos, siendo el primero de estos la longitud de la articulación ($a_{i-1}$) el cual se define como la longitud a lo largo de la perpendicular común entre los ejes de rotación de dos uniones consecutivas, mientras que el segundo parámetro corresponde al ángulo de torsión ($\alpha_{i-1}$) siendo este el ángulo a lo largo de la línea perpendicular común entre dos uniones consecutivas.\\
+	La Figura \figrefblue{fig:DH} muestra como se representan visualmente estos parámetros:
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.55\textwidth]{DH}
+		\caption{Parámetros DH en un par unión-articulación.}
+		\label{fig:DH}
+	\end{figure}
+	
+	Es válido recalcar que para uniones revolutivas, las cuales son un tipo de unión entre dos articulaciones que constan de un único eje rotacional el cual conecta dos articulaciones rígidas entre sí, el parámetro variable será el ángulo de unión mientras que el  constante será la longitud de la articulación. Sucede lo contrario para articulaciones prismáticas, las cuales son un tipo de articulación consistente en un único eje traslacional quien conecta dos cuerpos rígidos entre sí; para este tipo de articulación el parámetro constante será su ángulo de unión mientras que el  variable será la distancia de la articulación. Los dos parámetros restantes que no han sido mencionados serán constantes en todo tipo de articulación. En el presente trabajo emplearemos únicamente uniones revolutivas por lo que se omitirá la explicación para uniones prismáticas, aunque esta puede ser obtenida en \citep{Denavit1955}.
+	
+	\subsubsection{Metodología para la obtención de parámetros DH. Asignación de sistemas de coordenadas a las articulaciones}
+	\label{sec:DHparam}
+	Para obtener los parámetros DH existe una metodología que inicia con la asignación de sistemas de coordenadas a cada una de las articulaciones del manipulador, asignándose el sistema \{i\} a la articulación “ i ”.
+	Primeramente se debe tener en cuenta una serie de supuestos que se toman por conveniencia y para reducir cálculos. Las aceleraciones lineales y angulares del sistema de referencia referente a la base del manipulador se supone cero debido a ser inmóvil.:
+	
+	\begin{equation}
+		a_0 = \alpha_0 = 0
+	\end{equation}
+	
+	Además para uniones revolutivas se toma el desfase de la primera unión como nulo ($d_1 = 0$).\\
+	La metodología a implementar se describe a continuación en la Figura \figrefblue{fig:DHmet}: 
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{DHmet}
+		\caption{Metodología para la obtención de parámetros DH.}
+		\label{fig:DHmet}
+	\end{figure}
+	
+	Primeramente se asignan todos los ejes Z a lo largo del eje de rotación, para realizarlo es posible escoger cualquiera de los dos sentidos de orientación. Luego se debe identificar la perpendicular común entre estos ejes Z consecutivos, o en caso de ser coincidentes el punto de intersección entre ellos. Estas intersecciones serán los orígenes de coordenadas. Se asignan los ejes X comenzando desde el origen de coordenadas anteriormente escogido y apuntando hacia la siguiente unión a lo largo de la perpendicular común, en caso de que los ejes Z se intercepten, entonces el eje X debe ser la normal al plano que contiene ambos ejes Z. Para asignar $X_i$ observamos $Z_i$ y $Z_i+1$. Los ejes Y se asignarán aplicando la regla de la mano derecha a cada sistema de coordenadas.\\
+	\indent Luego de asignados los sistemas de coordenadas de cada articulación se debe establecer los sistemas de coordenadas correspondientes a la base del manipulador y al efector final. El primero será definido como el SI $\{0\}$ el cual coincide con el SI $\{1\}$ siempre que la primera variable de la unión sea cero. Esto se recomienda por conveniencia de tal forma que los parámetros DH puedan ser puestos a cero para reducir cálculos. El SI $\{0\}$ también puede ser asignado arbitrariamente. Similarmente sucede para el efector final al cual se le asigna el SI $\{n\}$ y se coloca de forma que pueda asignarse cero a la mayor cantidad de parámetros posible al igual que en el caso anterior. Esto sucederá normalmente si se asigna en el mismo sentido del SI $\{n-1\}$.\\
+	\indent Resulta necesario que se cumpla que el eje $X_{i-1}$ intercepte al eje $Z_i$, siendo esta una forma de verificación de la correcta selección de los sistemas de coordenadas.
+	
+	\subsubsection{Obtención de la Matriz de Transformación Final del Manipulador}
+	\label{subsec:MatTrans}
+
+	La matriz de transformación homogénea es la base del estudio de la cinemática en manipuladores robótico, aunque nos será de extrema utilidad para el trabajo con la dinámica de los mismos que se realizará en próximas secciones. El objetivo principal de esta es definir la matriz de transformación de un sistema de coordenadas al siguiente en términos de la variabilidad de las uniones. Normalmente esta se realizará transformando desde el SI $\{i-1\}$ al SI $\{i\}$ de la siguiente forma:
+	
+	\begin{equation}
+		_{i}^{i-1}T = R_x(\alpha_{i-1}) \cdot D_x(a_{i-1}) \cdot R_z(\theta_i) \cdot D_z(d_i)
+	\end{equation}
+	
+	Donde en esta expresión $R_i(\alpha_{i-1})$ corresponde a la matriz de transformación en el eje “i” sin considerar la traslación y $D_i(a_{i-1})$ corresponde a la matriz identidad de rotación en el eje “i”.\\
+	Al expandir esta expresión se obtiene la siguiente matriz 4x4 la cual es un método directo para obtener la matriz de transformación entre dos eslabones sin la necesidad de realizar el cálculo matricial:
+	
+	\begin{equation}
+		_{i}^{i-1}T = 
+		\begin{bmatrix}
+			\cos\theta_i & -\sin\theta_i &  0 & a_{i-1} \\
+			\sin\theta_i \cos\alpha_{i-1} & \cos\theta_i \cos\alpha_{i-1} & -\sin\alpha_{i-1} & -\sin\alpha_{i-1} \cdot d_i \\
+			\sin\theta_i \sin\alpha_{i-1} & \cos\theta_i \sin\alpha_{i-1}& \cos\alpha_{i-1} & \cos\alpha_{i-1} \cdot d_i \\
+			0 & 0 & 0 & 1
+		\end{bmatrix}
+	\end{equation}
+	
+	Luego para obtener la matriz de transformación que relaciona el sistemas de coordenadas correspondiente a tierra con el sistema de coordenadas del efector final se debe realizar el producto escalar de todas las matrices de transformación obtenidas como se muestra.
+	
+	\begin{equation}
+		_{n}^{0}T = _{1}^{0}T \cdot _{2}^{1}T \cdot _{3}^{2}T \cdot \ldots \cdot _{n}^{0}T 
+	\end{equation}
+
+	De esta forma se obtiene una matriz que presenta la siguiente estructura:
+	
+	\begin{equation}
+		_{n}^{0}T =						
+		\begin{bmatrix}
+			 & _{n}^{0}R &  & ^{n}P_0 \\
+			0 & 0 & 0 & 1 
+		\end{bmatrix}
+	\end{equation}
+	
+	donde la matriz $_{n}^{0}R$ es la matriz 3x3 de rotación que relaciona el ángulo del sistema de referencia asignado al efector final con respecto al que le fue asignado a tierra. Por otro lado $^{n}P_0$ es el vector de posición del efector final con respecto a la posición del origen de coordenadas del SI $\{0\}$ como referencia.
+	
+	\subsection{Dinámica de manipuladores robóticos}
+	\label{subsec:NE}
+	
+	El principal objetivo de la dinámica en manipuladores robóticos es obtener las ecuaciones de movimiento del robot las cuales describen la relación entre las fuerzas y torques que actúan sobre las articulaciones y uniones del manipulador con las velocidades y aceleraciones que poseen estas dentro del espacio de trabajo. Como mismo en el caso de la cinemática era posible trabajar tanto directa como inversamente, en el caso de la dinámica sucederá de forma similar siendo el enfoque del trabajo en la dinámica directa la cual define que dados los torques de cada articulación ($\vec{\tau_i}$) y las fuerzas actuantes sobre cada una de estas ($\vec{f_i}$) se tendrá como incógnita las posiciones ($\theta$), velocidades ($\dot{\theta}$) y aceleraciones ($\ddot{\theta}$), tanto lineales (en el caso de articulaciones prismáticas) como angulares (articulaciones revolutivas) resultantes.\\
+	\indent Luego para obtener el modelo dinámico que relaciona estas magnitudes existen varias metodologías que han sido ampliamente utilizadas, sin embargo entre ellas destacan dos las cuales serán sobre las que se realice mayor énfasis: el método Lagrangiano y la metodología de Newton-Euler, siendo esta última la que se emplee a lo largo del trabajo.\\
+	\indent A continuación se debatirá brevemente el método Lagrangiano para centrar la atención luego en la metodología iterativa de Newton - Euler.\\
+	\indent El Lagrangiano de un sistema puede ser definido como:
+	\begin{equation}
+		\mathscr{L} = \sum_{i}^{N} K_i - U_i
+	\end{equation}
+	
+	donde $N$ corresponde al número de articulaciones exceptuando la base, $K_i$ corresponde a la energía cinética de la articulación $i$ y $U_i$ corresponde a la energía potencial de la articulación $i$.
+	Las ecuaciones de movimiento pueden definirse como:
+	
+	\begin{equation}
+		\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{q}_i} \right) - \frac{\partial \mathcal{L}}{\partial q_i} = Q_i \quad i = 1, \ldots, n
+	\end{equation}
+	
+	donde los $Q_i$'s representan las fuerzas externas aplicadas al sistema.\\
+	De esta forma, realizando los cálculos necesarios se obtiene la ecuación de movimiento en forma canónica la cual puede ser representada de la siguiente manera:
+	\begin{equation}
+		H(q) \ddot{\theta} + C(\theta, \dot{\theta}) \dot{\theta} + \tau_g(\theta) = \tau
+		\label{eq:res}
+	\end{equation}
+	
+	en esta expresión $\theta$ , $\dot{\theta}$, $\ddot{\theta}$ y $\tau$ son vectores N-dimensionales donde $N$ denota el número de GDL\footnote{GDL: Grados de Libertad} del manipulador. Por otro lado \textbf{$H$} es función de la posición de la articulación, \textbf{$C$} es una matriz $N \times N$ tal que $C(\dot\theta)$ corresponde al vector de Coriolis y términos centrífugos y  \textbf{$\tau_g(\theta)$} es el vector de términos gravitacionales. \\
+	\indent Esta expresión resultante es de vital importancia porque describe el comportamiento dinámico de todo sistema robótico en términos de los torques ejercidos sobre sus articulaciones.
+	
+	\subsubsection{Método iterativo de Newton-Euler}
+	
+	Mientras la formulación Lagrangiana para la dinámica es un acercamiento basado en la energía del sistema, la formulación de Newton-Euler se centra en el balance de fuerzas del sistema para su descripción dinámica. Es importante recalcar que el empleo de alguna de las metodologías depende de la situación específica que se trabaje y que ambos métodos deben arribar al mismo resultado.
+	
+	\subsubsection{Ecuaciones de Newton y Euler}
+	
+	El método que se abarcará en las secciones posteriores parte de la formulación de las ecuaciones dinámicas fundamentales. Para que sea posible mover los eslabones del robot, estos deben ser acelerados y desacelerados. Las fuerzas requeridas para dicho movimiento son función de la aceleración deseada y de la distribución de masa de los eslabones. Si existe una fuerza ($\vec{F}$) que actúa sobre el centro de masa de un cuerpo de masa $m$, la aceleración que esta provoca sobre el cuerpo puede ser descrita a través de la segunda ley de la dinámica de Newton:
+	\begin{equation}
+		\vec{F} = m	\frac{d\vec{v_c}}{dt}
+		\label{eq:F}
+	\end{equation}
+	donde expresamos la aceleración del cuerpo como la derivada de la velocidad del centro de masa respecto al tiempo\footnote{Se empleará la nomenclatura $\dot{v_c}$ en expresiones futuras.} para facilitar la implementación de expresiones futuras.\\
+	\indent Por otro lado, para que un cuerpo rígido gire con velocidad angular \( \omega \) y aceleración angular \( \dot{\omega} \) debe existir un momento ( $\vec{J}$ ) actuando sobre el cuerpo, cuya relación con las velocidades angulares y sus derivadas se obtiene a través de la ecuación de Euler:
+	
+	\begin{equation}
+	\vec{J} = \,^C I \dot{\omega} + \omega \times \,^C I \omega
+	\label{eq:J}
+	\end{equation}
+	
+	donde \( \,^C I \) es el momento de inercia del cuerpo expresado en un sistema de referencia \(\{C\}\) con origen en el centro de masa.
+	
+	\subsubsection{Formulación dinámica iterativa de Newton - Euler}
+	
+	
+	Las expresiones \eqrefblue{eq:J} y \eqrefblue{eq:F} son la base para la implementación del método. Partiendo de estas expresiones, y conocidas las masas y los momentos de inercia de los eslabones es posible implementar una metodología iterativa que derive en la misma expresión \eqrefblue{eq:res} característica del movimiento de este tipo de sistema.\\
+	\indent Este método consta de dos momentos fundamentales, un primer momento donde se obtienen las velocidades y aceleraciones rotacionales del centro de masa de cada eslabón, estas primeras iteraciones se realizan partiendo del SI \{0\} hasta llegar al SI \{$N-1$\}, por lo que se les suele llamar "\textit{foward iterations}", o iteraciones hacia delante, debido a la forma en que se realizan.\\
+	\indent En una segunda etapa se calculan las fuerzas y torques actuantes sobre cada articulación obteniendo de esta las expresiones que caracterizan el movimiento del robot. Estas iteraciones se realizan partiendo del SI \{$N$\} hasta llegar al SI \{1\}, por lo que se les conoce como "\textit{inward iterations}", o iteraciones hacia detrás, debido al igual que en el caso anterior al sentido en que se itera.
+	
+	\subsubsection*{Iteraciones hacia delante para cálculo de velocidades y aceleraciones}
+	\label{sec:ItAd}
+	Para calcular las fuerzas inerciales que actúan sobre los eslabones, es necesario calcular la velocidad angular y las aceleraciones lineal y angular del centro de masa de cada eslabón del manipulador en cada instante. Como se menciona anteriormente estos cálculos se realizarán de manera iterativa, comenzando con el eslabón 0 y moviéndose sucesivamente, eslabón por eslabón, hacia adelante hasta el eslabón $N-1$.\\
+	\indent Esta primera parte de la metodología surge de un método que es empleado en cinemática para describir el comportamiento de las velocidades tanto lineales como angulares de las articulaciones en el tiempo, conocido como el "Método de propagación de velocidades", el cual está dado por la expresión:\footnote{El método mencionado emplea dos expresiones pero en el presente trabajo solo será de utilidad la mencionada}
+	
+	\begin{equation}
+		^{i+1}\omega_{i+1} = \,_{i}^{i+1}R\,^{i}\omega_{i} + \dot{\theta}_{i+1}\,^{i+1}\hat{Z}_{i+1}.
+		\label{eq:vel_angular}
+	\end{equation}
+	donde se define $^{i+1}\hat{Z}_{i+1}$ como el vector $[0 \,0\, 1]^T$.\\
+	\indent Esta expresión define la velocidad angular de la articulación \{$i+1$\} con respecto al SI   \{$i+1$\}. Derivando esta con respecto al tiempo se obtiene la expresión de aceleración angular del eslabón:
+	
+	\begin{equation}
+		^{i+1}\dot{\omega}_{i+1} = \,_{i}^{i+1}R\,^{i}\dot{\omega}_{i} + \,_{i}^{i+1}R\,^{i}\omega_{i} \times \dot{\theta}_{i+1}\,^{i+1}\hat{Z}_{i+1} + \ddot{\theta}_{i+1}\,^{i+1}\hat{Z}_{i+1}.
+		\label{eq:acel_angular}
+	\end{equation}
+		
+	La aceleración lineal del origen de cada sistema de coordenadas del eslabón está dada por la expresión:
+	
+	\begin{equation}
+		^{i+1}\dot{v}_{i+1} = \,_{i}^{i+1}R[^{i}\omega_{i} \times {{}^{i}}P_{i+1} + ^{i}\omega_{i} \times (^{i}\omega_{i} \times {{}^{i}}P_{i+1}) + ^{i}\dot{v}_{i}].
+		\label{eq:acel_lineal}
+	\end{equation}
+	
+	También es necesario conocer la aceleración lineal del centro de masa de cada eslabón que puede ser obtenida a través de:
+	
+	\begin{equation}
+		^{i}\dot{v}_{C_i} = ^{i}\dot{\omega}_{i} \times {{}^{i}}P_{C_i} + ^{i}\omega_{i} \times (^{i}\omega_{i} \times {{}^{i}}P_{C_i}) + ^{i}\dot{v}_{i},
+		\label{eq:acel_lineal_cm}
+	\end{equation}
+	
+	Para todas estas expresiones se tiene en cuenta un sistema de coordenadas $\{C_i\}$ unido a cada eslabón, con su origen ubicado en el centro de masa del eslabón y con la misma orientación que el sistema del eslabón $\{i\}$.
+	
+	\subsubsection*{Iteraciones hacia detrás para calcular fuerzas y torques}
+	\label{sec:ItDet}
+	
+	Una vez calculadas las aceleraciones lineales y angulares del centro de masa de cada eslabón, podemos aplicar las ecuaciones de Newton-Euler para calcular la fuerza inercial y el torque que actúan en el centro de masa de cada eslabón haciendo uso de las expresiones \eqrefblue{eq:J} y \eqrefblue{eq:F}.\\
+	\indent Una vez calculadas las fuerzas y torques que actúan sobre cada eslabón, ahora se necesita calcular los torques articulares que producirán estas fuerzas y torques netos aplicados a cada eslabón.\\
+	\indent Es posible hacer esto aplicando las ecuaciones de balance de fuerzas y momentos basadas en un diagrama de cuerpo libre de un eslabón. Cada eslabón tiene fuerzas y torques ejercidos por sus eslabones adyacentes y además experimenta una fuerza y torque inercial.\\
+	\indent Al sumar las fuerzas que actúan sobre el eslabón $i$, obtenemos la relación de balance de fuerzas:
+	
+	\begin{equation}
+		^{i}F_{i} = ^{i}f_{i} - ^{i}_{i+1}R^{i+1}f_{i+1}.
+		\label{eq:balance_fuerzas}
+	\end{equation}
+	
+	donde 	$f_{i}$ corresponde a la fuerza ejercida sobre el eslabón $i$ por el eslabón $i-1$.\\
+	\indent Al sumar los torques alrededor del centro de masa e igualándolos a cero, obtenemos la ecuación de balance de torques:
+	
+	\begin{equation}
+		^{i}N_{i} = ^{i}n_{i} - ^{i}n_{i+1} + (-^{i}P_{C_{i}}) \times ^{i}f_{i} - (^{i}P_{i+1} - ^{i}P_{C_{i}}) \times ^{i}f_{i+1}.
+		\label{eq:balance_torques}
+	\end{equation}
+	
+	donde $n_{i}$ es el torque ejercido sobre el eslabón $i$ por el eslabón $i-1$.
+	
+	\subsubsection*{Formulación iterativa}
+	
+	Usando el resultado de la relación de balance de fuerzas \eqrefblue{eq:balance_fuerzas} y añadiendo algunas matrices de rotación, podemos escribir \eqrefblue{eq:balance_torques} como:
+	
+	\begin{equation}
+		^{i}N_{i} = ^{i}n_{i} - ^{i}_{i+1}R^{i+1}n_{i+1} - ^{i}P_{C_{i}} \times ^{i}F_{i} - ^{i}P_{i+1} \times ^{i}_{i+1}R^{i+1}f_{i+1}.
+		\label{eq:torque_modificada}
+	\end{equation}
+	
+	Finalmente, podemos reordenar las ecuaciones de fuerza y torque para que aparezcan como relaciones iterativas desde el eslabón de mayor número hacia el de menor número:
+	
+	\begin{equation}
+		^{i}f_{i} = ^{i}_{i+1}R^{i+1}f_{i+1} + ^{i}F_{i},
+		\label{eq:iteracion_fuerza}
+	\end{equation}
+	
+	\begin{equation}
+		^{i}n_{i} = ^{i}N_{i} + ^{i}_{i+1}R^{i+1}n_{i+1} + ^{i}P_{C_{i}} \times ^{i}F_{i} + ^{i}P_{i+1} \times ^{i}_{i+1}R^{i+1}f_{i+1}.
+		\label{eq:iteracion_torque}
+	\end{equation}
+	
+	Estas ecuaciones se evalúan eslabón por eslabón, comenzando desde el eslabón $N$ y avanzando hacia la base del robot. 
+	
+	\subsubsection*{Cálculo de torques articulares}
+	
+	Como resultado de realizar las iteraciones, finalmente, los torques articulares requeridos se encuentran tomando la componente $\hat{Z}$ del torque aplicado por un eslabón sobre su adyacente:
+	
+	\begin{equation}
+		\tau_{i} = ^{i}n_{i}^{T}\,^{i}\hat{Z}_{i}.
+		\label{eq:torque_articular_rotacional}
+	\end{equation}
+	
+	donde el símbolo $\tau_i$ representa la variable de torque ejercido por un actuador sobre el sistema.
+	
+	\subsubsection{Algoritmo dinámico iterativo de Newton - Euler}
+	
+	El algoritmo descrito se resume a través de diagrama de flujo en la Figura \figrefblue{fig:Alg}:
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.3\textwidth]{Alg}
+		\caption{Algoritmo Iterativo de Newton - Euler.}
+		\label{fig:Alg}
+	\end{figure}
+	
+	Para la correcta realización de la metodología primeramente se deben plantear las condiciones iniciales del sistema, considerando las aceleraciones lineales y angulares de la base del manipulador nulas entre otros supuestos que se consideren necesarios. Luego se deben computar las velocidades y aceleraciones de los eslabones empleando las expresiones \eqrefblue{eq:vel_angular}, \eqrefblue{eq:acel_angular}, \eqrefblue{eq:acel_lineal} y \eqrefblue{eq:acel_lineal_cm} desde el eslabón \{0\} hasta el eslabón \{$N-1$\}. Se realiza posteriormente el cálculo de la fuerza neta requerida actuante sobre cada articulación necesaria para generar dichas aceleraciones, empleando las expresiones \eqrefblue{eq:balance_fuerzas} y \eqrefblue{eq:balance_torques}. Finalmente se computan los torque necesarios en las uniones para generar las fuerzas netas en cada articulación empleando las expresiones \eqrefblue{eq:iteracion_fuerza} y \eqrefblue{eq:iteracion_torque} comenzando por el eslabón $\{N\}$ hasta el eslabón $\{1\}$.\\
+	\indent En el Anexo \ref{anexo:AnexoNE} se encuentra la formulación del algoritmo recursivo para uniones revolutivas.
+	
+	\subsubsection*{Inclusión de la gravedad en el algoritmo}
+	
+	El efecto de la fuerza de gravedad sobre los eslabones puede incluirse de manera sencilla estableciendo:
+	
+	\begin{equation}
+		^0\dot{v}_0 = G,
+		\label{eq:gravedad}
+	\end{equation}
+	
+	donde $G$ tiene la magnitud del vector gravedad pero apunta en dirección opuesta. Esto es equivalente a afirmar que la base del robot está acelerando hacia arriba con una aceleración de 1$g$. Esta aceleración ascendente ficticia produce exactamente el mismo efecto sobre los eslabones que tendría la gravedad.
+	
+	\subsection{Métodos de control en manipuladores robóticos}
+	
+	Dentro de la comunidad científica se ha impulsado el diseño de algoritmos de control para manipuladores. Existe una metodología ampliamente empleada en el control posicional de manipuladores robóticos, conocida como moldeo de energía con inyección de amortiguamiento, diseñada por Takegaki y Arimoto en 1981 y a la cual se hace referencia en \citep{NewDis}. En su generalidad la metodología consiste en diseñar el algoritmo de control de forma que la parte proporcional del mismo contenga el gradiente de una función de energía potencial artificial, la cual a su vez forma parte de una función candidata de Lyapunov.\\
+	\indent Por otro lado en \citep{2GLD} se hace referencia al controlador “PD + compensación”, el cual se refiere como uno de los algoritmos de control mas sencillos que pueden ser implementados con resultados satisfactorios en el control de movimiento con precisión.\\
+	\indent Cuando el objetivo de control no se centra principalmente en la precisión sino que pretende minimizar otros factores sin tener pérdidas sustanciales en la exactitud al seguir los valores de referencia entran en juego otros controladores más avanzados.\\
+	\indent En \citep{Localred2025} se hace referencia a algunos de estos métodos entre los cuales se mencionan los algoritmos genéticos, basados en inteligencia artificial y redes neuronales y los métodos de reducción local. Estos métodos en su generalidad son basados en datos y no en modelos por lo que se hace necesaria la recolección de conjuntos de datos para su correcta aplicación.\\
+	\indent En \citep{Fluid2022} refiere los elipsoides de manipulabilidad de velocidad y fuerza como herramientas ampliamente reconocidas y valiosas en el análisis, diseño y control de manipuladores y que la forma de estas elipses reflejan las restricciones a las que estará sujeto el robot, como moverse o aplicar un torque en una dirección específica.\\
+	El control predictivo basado en modelo destaca como un algoritmo útil para trabajar con manipuladores robóticos, debido a la facilidad de su uso y satisfactorios resultados en términos de optimización. En \citep{Clarke1988} se realiza un análisis de las principales aplicaciones del control predictivo generalizado, donde el tercer caso de estudio es un manipulador robótico de una sola articulación rotativa bajo altas demandas de torque en el efector final con el objetivo de obtener un seguimiento de trayectoria preciso de la punta a altas velocidades obteniendo resultados satisfactorios.
+	
+	\subsubsection{Control Predictivo basado en Modelo}
+	
+	El Control Predictivo Basado en Modelo ('MPC' o 'CPBM') es una técnica de control avanzada cuya idea principal es dotar al sistema de robustez ante perturbaciones, ruido y variaciones paramétricas, recalculando la trayectoria óptima respetando las restricciones establecidas, dentro de la ventana de predicción. La técnica de control selecciona las entradas de control que deben ser aplicadas al proceso con el objetivo de minimizar la función objetivo designada. Este controlador presenta la peculiaridad de ser de los únicos métodos de control existentes que consideran directamente las restricciones.\\
+	\indent El corazón del controlador es el modelo matemático de la planta que se obtiene y el cual se le brinda al sistema para realizar el control, pudiendo este ser expresado en forma continua o discreta.\\
+	\indent La Figura \figrefblue{fig:MPCd} describe el diagrama en bloques simplificado de un control basado en MPC
+		
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.7\textwidth]{MPCd}
+		\caption{Diagrama en bloques simplificado de un sistema de control basado en MPC.}
+		\label{fig:MPCd}
+	\end{figure}
+	
+	Los controladores predictivos en su generalidad presentan una serie de elementos que los caracterizan los cuales se citan a continuación:
+	
+	\begin{itemize}
+		\item El empleo del modelo matemático del proceso para la predicción de la evolución de las variables controladas a lo largo del horizonte de predicción.
+		\item La estructura de la ley de control.
+		\item La necesidad de establecer una trayectoria de referencia para las variables controladas.
+		\item La aplicación de la ley de control siguiendo la política del horizonte móvil.
+	\end{itemize}
+	
+	\subsubsection{Metodología del MPC}
+	
+	El principio de funcionamiento de un controlador predictivo basado en modelo se expone en la Figura \figrefblue{fig:MPCi}.\\
+	\indent Para todo instante $k$ determinado por el tiempo de muestreo del sistema\footnote{Si hablamos de un sistema continuo se sigue la misma metodología para todo instante $t$}, haciendo uso del modelo de la planta y de la información pasada de entradas y salidas obtenida pueden calcularse las predicciones de la variable controlada $y(k+j), j = 1,\ldots,N_2$, correspondientes a los valores futuros de la acción de control $u(k+j)$. Es importante considerar que el horizonte de predicción($N_2$) debe ser lo suficientemente amplio para representar los efectos del cambio en la variable manipulada $u$ sobre la variable controlada $y$.\\
+	\indent Se establece una trayectoria deseada $r(k+j)$ que viaja desde el valor actual hasta la referencia establecida $w(t)$, para la cual se intentará determinar la secuencia de acciones de control que lleven al sistema tan cerca como sea posible de la trayectoria de referencia.\\
+	\indent Habiendo sido calculada la secuencia de control óptima $u^*(k,j)$ se aplicará únicamente el valor $u^*(k)$ correspondiente a la acción de control actual, luego para el siguiente período de muestreo($k+1$) se realizan nuevamente todos los cálculos de forma que se siga la política establecida de horizonte móvil. Esto se realiza de esta forma ya que para el instante $k$ no se consideran posibles perturbaciones o acciones externas que puedan existir en un instante posterior $k+j$. Esto trae consigo un mayor costo computacional para el algoritmo.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.9\textwidth]{MPCi}
+		\caption{Principio de funcionamiento de un controlador predictivo basado en modelo con horizontes N1,N2,Nu}
+		\label{fig:MPCi}
+	\end{figure}
+	
+	\subsubsection{Formulación matemática del MPC}
+	
+	Dado un problema el cual se investigue realizando un análisis de optimización, su objetivo principal debe ser el del mejoramiento del sistema deseado. En estos sistemas normalmente existe una serie de variables objetivo que describen cuantitativamente el comportamiento del sistema y a su vez existen una serie de restricciones tanto físicas como artificiales que limitan el comportamiento tanto del sistema como de la acción de control. Debido a esto al formular una metodología de optimización se debe tener en cuenta los siguientes puntos:
+	
+	\begin{enumerate}
+		\item Definir los límites del sistema a optimizar.
+		\item Definir el criterio base sobre el cual es posible argumentar que el resultado de la optimización es mejor.
+		\item Definir las variables independientes del sistema, que serán empleadas para caracterizar e identificar a los candidatos.
+		\item Definir el modelo que describe la interrelación entre el criterio y la influencia de las variables sobre este.
+	\end{enumerate}
+	
+	Existen principalmente dos categorías donde pueden englobarse la optimización de este sistema:\\
+	\indent La \textbf{optimización de una vez} formula un problema de control óptimo sobre la base del modelo del proceso, proporcionando una solución con trayectorias óptimas en lazo abierto sin realimentación real del sistema físico como se muestra en la figura \figrefblue{fig:offline}. Este tipo de perfiles también se les determina \textit{off-line} y, aunque no suelen destinarse directamente a la implementación, brindan información cualitativa valiosa del sistema.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.6\textwidth]{offline}
+		\caption{Optimización de una vez.}
+		\label{fig:offline}
+	\end{figure}
+	
+	\indent La \textbf{optimización en línea} se hace necesaria ante la presencia de errores de modelado o debido a que el modelo, a pesar de la elevada complejidad que pueda poseer, no recrea completamente las dinámicas del sistema real.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.6\textwidth]{online}
+		\caption{Optimización en línea.}
+		\label{fig:online}
+	\end{figure}
+	
+	Las trayectorias de control computadas \textit{off-line} pierden la optimalidad por lo que se hace necesario este tipo de optimización. En cada período de muestreo se toman decisiones en función de la nueva información proporcionada por las mediciones en linea como muestra la figura \figrefblue{fig:online}.
+	
+	Asumiendo un sistema arbitrario de la forma:
+	
+	\begin{equation}
+		x(k+1) = f(x(k),u(k)),
+	\end{equation}
+	\begin{equation}
+		y(k) = h(x(k)).
+	\end{equation}
+	
+	Como se ha tratado el principal objetivo del MPC es minimizar la función de costo la cual es definida por el usuarios de forma que se cumplan los objetivos propuestos. Una formulación general de esta función de costo podría ser:
+	
+	\begin{equation}
+		\min_{u} \quad J(x(k),u(\cdot))
+	\end{equation}
+	
+	Empleamos la terminología $u(\cdot)$ para expresar una secuencia de estados en la forma:
+	
+	\begin{equation}
+		u(k+j) \, \forall j \in (0,\ldots,N_2) \rightarrow u(\cdot)
+	\end{equation} 
+	
+	Un caso específico que suele ser bastante común al escoger la función de costo es el de minimizar error existente entre el vector de referencia $r$ y la salida del modelo $y$, representándose de la siguiente forma:
+	\begin{equation}
+		\min_{u} \quad \sum_{j=N_1}^{N_2}  \| r(k+j|k) - y(k+j|k) \|
+	\end{equation}
+	
+	Este modelo de costo general puede encontrarse además delimitado por las restricciones, las cuales son normalmente planteadas en el siguiente formato:
+	
+	\begin{equation}
+		\quad u_{lb} \leq u(k+j|k)\footnote{La notación simboliza el valor predicho de la variable en el instante k+j calculada en el instante k.} \leq u_{ub}
+		\label{eq:R1}
+	\end{equation}
+	\begin{equation}
+		\quad y_{lb} \leq y(k+i|k) \leq y_{ub}
+		\label{eq:R2}
+	\end{equation}
+	\begin{equation}
+		h_m(k) = 0,\, m =1,\ldots,K
+		\label{eq:R3}
+	\end{equation}
+	\begin{equation}
+		g_n(k) \geq 0,\, n =1,\ldots,J
+		\label{eq:R4}
+	\end{equation}
+	
+	En este caso las expresiones \eqrefblue{eq:R1} y \eqrefblue{eq:R2} corresponden a los límites de la acción de control y la variable controlada respectivamente. Por otro lado la expresión \eqrefblue{eq:R3} designa las restricciones de igualdad y la expresión \eqrefblue{eq:R4} las restricciones de desigualdad.
+	
+	En dependencia de la función objetivo y el tipo de restricciones se plantean diferentes problemas de optimización. En la resolución de las estrategias de optimización se seleccionan las parametrizaciones para las variables, que típicamente son: constantes, polinomiales y discretas.\citep{Batch2000}
+	
+	\subsection{Consumo energético en brazos robóticos}
+	\label{sec:OOO}
+	
+	El objetivo del presente trabajo es reducir el consumo energético en brazos robóticos empleando el algoritmo de control anteriormente declarado.\\
+	\indent En la actualidad los sistemas modernos de producción se encuentran altamente centrados en la automatización, particularmente vinculada al uso de manipuladores robóticos.\\
+	\indent Estos sistemas en la mayoría de escenarios conllevan el consumo de altas cantidades de energía, lo cual a lo largo del tiempo se convierte en altos consumos de potencia lo que incrementa grandemente los gastos en la industria. \\
+	Para dar solución a la problemática debe definirse como se considera el consumo de potencia en el sistema, para lo cual nos centraremos en los estudios realizados por varios autores.
+	
+	\subsubsection{Principales métodos y algoritmos para reducción de potencia}
+	\label{sec:PotCons}
+	
+	La reducción del consumo de energía en robots es posible empleando diversos algoritmos y métodos. A nivel de hardware es posible disminuir los consumos implementando partes mecánicas con menores pesos, mayor rigidez, mayor eficiencia en sus controladores o sistemas avanzados de recuperación. \\
+	Otras alternativas a nivel de software incluyen la disminución del tiempo de inactividad de la máquina, la reducción del consumo de energía durante este tiempo muerto o la optimización de trayectorias.\\
+	Existen muchas formas de disminuir los consumos de energía de los manipuladores, por lo que para el presente proyecto, en el cual la base es la disminución de consumos empleando el control predictivo como algoritmo, asumiremos un manipulador robótico donde los factores anteriormente mencionados se suponen ya optimizados al máximo, para evitar de esta forma que efectos externos actúen sobre los resultados del estudio.\\
+	Otros algoritmos que son actualmente utilizados para el control de consumo de energía son los Algoritmos Genéticos (GA), los cuales emplean el principio de selección natural para optimizar las configuraciones de las uniones par aumentar la eficiencia energética, aunque su principal problemática es su estructura iterativa tomando largos periodos de tiempo para que converjan. La inteligencia artificial (IA) ha sido también ampliamente utilizada brindando flexibilidad y eficiencia, sin embargo necesitan de grandes conjuntos de datos para su entrenamiento lo cual, como se describe en la sección \secrefblue{sec:Tabla} son complicados de obtener.
+	
+	\subsubsection{Formulación matemática del consumo energético}
+	
+	En \citep{Localred2025} se plantea que el consumo de energía en una articulación puede ser calculado integrando el producto entre el torque y la velocidad angular en el tiempo en la forma:
+	\begin{equation}
+		E = \int_{t_0}^{t_f} \sum_{i=1}^N \tau_i(t) \cdot \omega_i(t) \, dt
+		\label{eq:torque}
+	\end{equation}
+	donde $\tau_i(t)$ representa el torque aplicado por la unión $i$ y $\omega_i$ representa la velocidad angular de la unión $i$.\\
+	\indent Esta expresión representa el consumo de energía total de todas las uniones del manipulador robótico durante un período de operación entre $t_0$ y $t_f$.\\
+	\indent Las velocidades angular y linear pueden ser relacionadas a través de la condición general de rodadura donde se plantea que la velocidad lineal del centro de masa del eslabón no es mas qe la velocidad lineal del mismo por su longitud:
+	\begin{equation}
+		V_{cm} = \omega_{i} \cdot L
+	\end{equation}
+	
+	donde $L$ corresponde a la longitud de la articulación desde el punto de rotación a su extremo.\\
+	\indent Esta formulación aunque básica nos da un acercamiento general a la situación. Por otro lado en \citep{Swarn2020} se realiza un análisis de consumo de potencia en un manipulador robótico a través del método “PSO”, también conocido como optimización punto a punto. Al realizar los cálculos de potencia emplean la expresión:
+	
+	\begin{equation}
+		E = \sum_{joints} \int_{t_0}^{t_f} I(t)V(t) dt
+	\end{equation}
+	
+	donde $I(t)$ y $V(t)$ son los valores de corriente y voltaje en el tiempo de ejecución del sistema. Tomando un valor de voltaje constante durante la simulación, ya que estos sistemas toman el voltaje de la red o de un sistema de conversión DC/DC los cuales presentan normalmente variaciones bajas se obtiene:
+	
+	\begin{equation}
+		E = \sum_{joints} V_{supply}\int_{t_0}^{t_f} I(t) dt
+	\label{eq:voltaje}
+	\end{equation}
+	
+	Las expresiones \eqrefblue{eq:torque} y \eqrefblue{eq:voltaje} son equivalentes. En \citep{Control2018} se obtiene la relación entre la corriente aplicada al sistema y el torque resultante en cada articulación, lo cual ha sido realizado a partir de pruebas con datos experimentales arribando a la relación lineal existente entre el torque y la corriente suministrada al sistema como se muestra en la Figura \ref{fig:TvsI}:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.8\textwidth]{TvsI}
+		\caption{ Relación entre la corriente suministrada al sistema y el torque resultante. Tomado de \citep{Control2018}}
+		\label{fig:TvsI}
+	\end{figure}
+	
+	Por último en \citep{Spring2025} se realiza un acercamiento mas riguroso a la medición de consumo de energía, dando dos expresiones distintas dependiendo de las condiciones en las que se encuentre el sistema. Primeramente la energía necesaria para mover una articulación del manipulador en una trayectoria cualquiera en condiciones óptimas de control puede definirse como:
+	
+	\begin{equation}
+		E =  \int_{t_0}^{t_f} \tau_m \cdot \omega_m + R \cdot (\frac{\tau_m}{k_t})^2 dt
+	\label{eq:Energia}
+	\end{equation}
+	
+	donde $R$ es la resistencia terminal del motor y $k_t$ es la constante de torque del motor. Este acercamiento es más certero ya que considera dentro de la formulación las pérdidas resistivas del sistema debido a calentamientos en las articulaciones u otros efectos externos. Si se lleva a esta situación a una donde el manipulador presenta $N$ articulaciones se puede concluir que:
+	
+	\begin{equation}
+		E =  \sum_{i=1}^{N} \int_{t_0}^{t_f} \tau_m \cdot \omega_m + R \cdot (\frac{\tau_m}{k_t})^2 dt
+		\label{eq:work}
+	\end{equation}
+	
+	Se plantea además la energía en reposo, la cual se define como la energía necesaria para que el sistema se mantenga en su lugar fuera de la posición de equilibrio:
+	
+	\begin{equation}
+		E_r =  \sum_{i=1}^{N}  R \cdot (\frac{\tau_m}{k_t})^2 \cdot t_r
+	\label{eq:reposo}
+	\end{equation}
+	
+	donde $t_r$ es el tiempo que el sistema se mantiene en reposo.\\
+	\indent En el presente trabajo se emplearán únicamente las expresiones \eqrefblue{eq:work} y \eqrefblue{eq:reposo} debido a que estas describen con mayor exactitud el consumo de energía en manipuladores robóticos.
+	
+	\subsubsection{Relación entre consumo energético y potencia}
+	
+	La potencia, por su parte, se refiere a cuánta energía se utiliza o produce en una unidad de tiempo determinada. La unidad estándar de potencia en el sistema internacional de medidas es el watt (W), que se define como un joule por segundo (J/s).\\
+	De esta forma si se desea conocer la potencia media consumida por el manipulador en el intervalo que contempla el tiempo de simulación bastaría con dividir el valor total de energía consumida entre el tiempo simulado:
+	
+	\begin{equation}
+		P_{media} = \frac{E}{t_{sim}}
+	\end{equation}
+	
+	Por otro lado si lo que se desea el conocer la potencia instantánea consumida por el sistema se debe encontrar la derivada del valor de energía con respecto al tiempo. Este acercamiento nos permite conocer los puntos críticos de cada sistema en términos de consumo, ya que nos permitirá obtener los picos de potencia del sistema, se obtiene:
+	
+	\begin{equation}
+		P_{inst} = \frac{dE}{dt} = \sum_{i=i}^{N}\tau_m \cdot \omega_m + R \cdot (\frac{\tau_m}{k_t})^2 
+	\end{equation}
+	
+	\subsection{Conclusiones del capítulo}
+
+
+	El análisis presentado ha establecido los fundamentos teóricos esenciales para el estudio de manipuladores robóticos, abarcando los tres temas principales que serán empleados para dar solución al caso de estudio. Primeramente, la cinemática directa proporciona las bases para describir el manipulador en términos matemáticos considerando las características físicas del mismo. En segundo término, la dinámica de manipuladores, aborda dos principales métodos, el de Newton-Euler y el método Lagrangiano, sin embargo se hace énfasis únicamente en el método de fuerzas y torques ya que este es el que se empleará para la solución implementada. Este permite comprender las fuerzas y pares asociados al movimiento. Finalmente, el control predictivo basado en modelo (MPC) surge como una potente herramienta, la cual debido a su comportamiento anticipatorio y el hecho de poder considerar restricciones lo hacen tan valioso para el control de sistemas que antes sería impensable lograr.\\
+	\indent Como caso de estudio particular, el siguiente capítulo aplicará estos conceptos a un manipulador robótico de 2 GDL no-planar, el cual ha sido escogido debido a su balance entre complejidad analítica e importancia práctica. Este sistema servirá para validar la metodología descrita durante el presente capítulo, así como para evaluar el desempeño del control MPC ajustándose a situaciones realistas y con la presencia de limitaciones y restricciones variadas para analizar su desempeño y su optimización de la función de costo. El principal objetivo del control MPC será minimizar el consumo de potencia del sistema, problemática existente en el mundo de la robótica actual y que será abarcado con mayor profundidad en momentos próximos.
+		
+	\newpage
+	\addcontentsline{toc}{section}{Capítulo 2: Descripción y desarrollo del caso objeto de estudio. Obtención del Modelo Dinámico.}
+	\section*{Capítulo 2} 
+	\setcounter{equation}{0} 
+	\setcounter{section}{2}
+	\setcounter{subsection}{0}
+	\section*{Descripción y desarrollo del caso objeto de estudio. Obtención del Modelo Dinámico}
+	
+	\subsection{Conceptualización del modelo}
+	
+	En el presente trabajo se operará con un brazo robot no-planar para probar la hipótesis y realizar la investigación. La característica de ser no planar le añade al estudio cierto grado de dificultad debido a que el manipulador trabajará en el espacio y no en el plano, constando de rotaciones en los tres ejes posibles. Se considerará toda la metodología analizada para la obtención de los parámetros de posición y rotación del efector final con respecto a tierra para a partir de estos obtener el modelo en espacio de estados del manipulador y realizar su control. El estudio trabaja con un robot no-planar 2R debido a sus facilidades constructivas, sin embargo, la metodología empleada puede ser llevada a manipuladores robóticos con mayor grado de complejidad.\\
+	\indent El \textbf{objetivo del modelo} es \textit{describir el comportamiento de las posiciones y velocidades de las articulaciones del manipulador robótico en función de los torques que actúan sobre ellas}.
+	
+	\subsubsection{Parámetros del manipulador robótico}
+	
+	El sistema consiste de dos articulaciones, las cuales son accionadas a través de dos servomotores, estos son controlados a través de un microcontrolador genérico.
+	El valor de resistencia terminal del servomotor empleado es de 0.61 $\Omega$ sin embargo puede suceder que al ser medida físicamente este valor varíe. Por otro lado para servomotores no industriales los valores de la constante de torque ($k_t$) oscilan entre los 0.01 Nm/A hasta los 0.05 Nm/A por los que se tomará este último valor como referencia para los cálculos en el estudio.\\
+	\indent La siguiente Tabla \ref{tab:parametros} refiere las magnitudes que se asumen constantes en el modelo:
+	
+	\begin{table}[h]
+		\centering
+		\caption{Magnitudes que se asumen constantes (Parámetros)}
+		\label{tab:parametros}
+		\begin{tabular}{llll}
+			\toprule
+			\textbf{Magnitud} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad de medida} \\
+			\midrule
+			Longitud de la primera articulación      & $L1$ & 0.165 &  $\mathrm{\!m}$\\
+			Longitud de la segunda articulación      & $L3$ & 0.09  &  $\mathrm{\!m}$\\
+			Offset       							 & $L2$ & 0.05  &  $\mathrm{\!m}$\\
+			Masa del primer eslabón           		 & $m1$ & 0.25  &  $\mathrm{\!kg}$\\
+			Masa del segundo eslabón 				 & $m2$ & 0.15  &  $\mathrm{\!kg}$\\
+			Aceleración de la gravedad    			 & $g$  & 9.8   &	$\mathrm{m/s^2}$ \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\indent El robot cuenta articulaciones cuyas longitudes son de L1 = 0.165 m y L3 = 0.09 m respectivamente. Por otro lado, se ha considerado incluir el offset presente entre la primera y segunda articulación al tratarse de un robot no-planar el cual es L2 = 0.05 m ya que esto afecta sustancialmente los resultados finales del efector. El diseño del robot ha sido seleccionado en concordancia con las características del modelo de servomotor empleado y el peso de los elementos utilizados para la construcción.\\
+	\indent El peso de las articulaciones del manipulador robótico son de m1 = 0.25 kg y m2 = 0.15 kg. El offset no es una articulación por lo que no se realizará torque sobre este haciendo su peso despreciable a efectos del estudio.\\
+
+	\subsubsection{Variables del Manipulador Robótico}
+	
+	A continuación se presentan las magnitudes del sistema que se asumen variables en la Tabla \ref{tab:variables}:
+	
+	\begin{table}[h]
+	\centering
+	\caption{Magnitudes que se asumen variables}
+	\label{tab:variables}
+	\begin{tabular}{lll}
+		\toprule
+		\textbf{Magnitud} & \textbf{Símbolo} & \textbf{Unidad de medida} \\
+		\midrule
+		Torque ejercido sobre la primera articulación        & $\tau_1$ &  $\mathrm{N\!\cdot\!m}$\\
+		Torque ejercido sobre la segunda articulación        & $\tau_2$ & $\mathrm{N\!\cdot\!m}$\\
+		Posición de la primera articulación       			 & $\theta_1$ & $\mathrm{rad}$\\
+		Posición de la segunda articulación          		 & $\theta_2$ &  $\mathrm{rad}$\\
+		Velocidad de la primera articulación 				 & $\dot{\theta_1}$ &  $\mathrm{rad/s}$ \\
+		Velocidad de la segunda articulación    			 & $\dot{\theta_2}$  &  $\mathrm{rad/s}$  \\
+		Aceleración de la primera articulación    			 & $\ddot{\theta_1}$  &  $\mathrm{rad/s^2}$  \\
+		Aceleración de la segunda articulación    			 & $\ddot{\theta_1}$  &  $\mathrm{rad/s^2}$  \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+	\subsubsection{Simulación en el Software Coppelia.Sim}
+	
+	El entorno Coppelia.Sim \citep{Coppelia} es un simulador de robótica el cual puede ser empleado para la simulación y control de robots, brindando altas posibilidades de personalización.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.6\textwidth]{estructureRobot}
+		\caption{Estructura implementada para simulación del manipulador.}
+		\label{fig:comp}
+	\end{figure}
+	
+	\indent Se realiza el modelado del manipulador robótico en este entorno empleando las funciones básicas que brinda el entorno. Para ello se colocan en el espacio de trabajo los elementos declarados en la Figura \figrefblue{fig:comp} donde es posible observar la base del manipulador, las dos uniones revolutivas y las dos articulaciones del mismo.\\
+	\indent Los resultados del modelado se muestran en la figura \figrefblue{fig:Coppelia}:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.5\textwidth]{Coppelia}
+		\caption{Simulación del manipulador robótico en el entorno Coppelia.Sim. Izq: Perspectiva, Der: Vista Lateral}
+		\label{fig:Coppelia}
+	\end{figure}
+	
+	\subsubsection{Características eléctricas. Servomotor}
+	
+	Los servomotores son esenciales en toda aplicación donde el control preciso de movimiento sea un requerimiento. Estos son dispositivos electromecánicos que brindan un control preciso de posición, velocidad y aceleración tanto linear como angular. La principal característica que los distingue de otros tipos de motores es su habilidad para entregar cantidades específicas de torque al sistema. El control de torque en los servomotores es la base para obtener un comportamiento óptimo del sistema. \\
+	\indent Existen una serie de factores que pueden influenciar la cantidad de torque que un servomotor puede producir. Estos incluyen su diseño, tamaño y la corriente eléctrica que se le suministra. Normalmente motores de mayor tamaño presentarán  mayores valores de torque, así mismo sucederá con motores con imanes más potentes. Como se presentará a continuación, la corriente que fluye a través de las bobinas del motor es directamente proporcional al torque que se produce. Así, controlando la corriente que se suministra, se puede controlar el torque de manera precisa. Existen otros factores como la velocidad máxima del motor y la eficiencia de los componentes mecánicos que pueden afectar directamente el torque producido.\\
+	\indent Existen principalmente dos métodos empleados para controlar el torque en un servomotor, controlando la corriente que pasa por sus bobinados, o controlando el voltaje que se le suministra al dispositivo. El segundo método mencionado presenta diversos problemas entre los que se encuentran la pérdida de precisión, la reducción de la velocidad y torques máximos disponibles, por lo que el proyecto empleará el primer método. Este es el método más directo, y presenta la ventaja de existir controladores en el mercado los cuales operan en "Modo para Torque", donde reciben un comando de torque y ajustan la corriente del motor en consecuencia.\\
+	\indent Un sistema de control de torque normalmente contempla el uso de un sensor para la medición del torque que esta siendo producido por cada motor y brindar esta información al controlador. Luego el controlador compara el torque medido con el torque deseado y ajusta la corriente entregada a los bobinados en consecuencia.\\
+	\indent Es posible dividir este sistema de control en cuatro componentes principales:
+	
+	\begin{itemize}
+		\item \textbf{Servomotor:} Actuador del sistema, responsable de generar el torque rotacional.
+		\item \textbf{Driver para Servo:} Dispositivo electrónico que regula la potencia entregada al motor recibiendo comandos desde el controlador para ajustar los valores de corriente con el objetivo de obtener el torque deseado.
+		\item \textbf{Sensor de torque:} Transductor cuyo objetivo es medir la salida de torque actual del motor.
+		\item \textbf{Controlador:} Recibe el comando de torque deseado y lo compara con la medición real obtenida del sensor. Luego de aplicar la ley de control implementada y envía la señal de control al driver.
+	\end{itemize}
+	
+	\indent La tabla \ref{tab:sg90_specs} brinda las principales especificaciones del servomotor con que se trabajará, las cuales serán útiles a futuro para conocer la calidad de la implementación.
+	 
+\begin{table}[h]
+	\centering
+	\caption{principales características técnicas del servomotor empleado.}
+	\label{tab:sg90_specs}
+	\begin{tabular}{lll}
+		\toprule
+		\textbf{Parámetro} & \textbf{Valor} & \textbf{Unidad de medida} \\
+		\midrule
+		Rango de giro       & $180^\circ$ ($90^\circ$ por dirección) & — \\
+		Torque nominal      & 0.628 & $\mathrm{N\!\cdot\!m}$ @ $24\,\mathrm{V}$ \\
+		Torque máximo       & 1.912 & $\mathrm{N\!\cdot\!m}$ @ $80\,\mathrm{V}$ \\
+		Velocidad          & 0.12 & $\mathrm{s}/60^\circ$ @ $4.8\,\mathrm{V}$ \\
+		Tensión de operación & $24\,\text{--}\,80$ & $\mathrm{V}$ \\
+		Corriente máxima    & 1 & $\mathrm{A}$ \\
+		Peso               & 60 & $\mathrm{g}$ \\
+		Resistencia Terminal & 0.61 & $\Omega$ \\
+		Constante de Torque  & 0.05& $\mathrm{N\!\cdot\!m/A}$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+	
+	Para evaluar el caso de estudio se empleará un servomotor de pequeña escala para probar resultados. Esto no resulta un inconveniente para el proyecto ya que variar el tamaño del motor solo influenciará el torque máximo posible y el tamaño de los demás componentes del sistema. Se recomienda además para este tipo de aplicaciones el empleo de servomotores sin escobillas debido a la gran cantidad de ventajas que proporcionan incluyendo mayor eficiencia y esperanza de vida, menor mantenimiento y mayor relación torque-inercia en comparación con los motores con escobillas.
+	
+	\subsubsection{Suposiciones del modelo}
+	
+	Para el caso de estudio se toman en cuenta una serie de consideraciones. Primeramente, para simplificar, asumimos que toda la masa se considera como una masa puntual en el extremo final de cada eslabón, de esta forma se simplifica la distribución de masas de cada articulación facilitando la colocación de los centros de masa. Estas masas se corresponden con las masas de los eslabones \( m_1 \) y \( m_2 \)  \citep{Robotics2005}. \\
+	Teniendo en cuenta esta consideración los vectores que localizan el centro de masa de cada eslabón se definen considerando las simplificaciones del sistema mencionadas obteniéndose:
+	
+	\begin{equation}
+		{}^{1}P_{C_1} = l_1 \hat{X}_1
+		\label{eq:cm1}
+	\end{equation}
+	\begin{equation}
+		{}^{2}P_{C_2} = l_2 \hat{X}_2
+		\label{eq:cm2}
+	\end{equation}
+	
+	donde $l_1$ y  $l_2$ representan las distancias desde las articulaciones 1 y 2 respectivamente hasta los centros de masa de cada uno de sus respectivos eslabones. A su vez $\hat{X}_1$ y $\hat{X}_1$ son los vectores unitarios que viajan a lo largo del eje longitudinal de cada eslabón que, como se menciona en la sección \secrefblue{sec:DHparam} este vector siempre se encontrará en el sentido del eje $X$. \\
+	Igualmente, como consecuencia de superponer toda la masa del eslabón en una partícula puntual centrada en el eslabón, podemos considerar el momento de inercia de cada articulación como una matriz nula, debido a que la distancia existente entre cada partícula y el eje de rotación de la articulación es cero. Se obtiene entonces que:
+	
+	\begin{equation}
+		{}^{C_1}I_1 = \mathbf{0}_{3\times3}
+		\label{eq:inercia1}
+	\end{equation}
+	\begin{equation}
+		{}^{C_2}I_2 = \mathbf{0}_{3\times3}
+		\label{eq:inercia2}
+	\end{equation}
+	
+	Al no existir fuerzas actuando sobre el efector final en su posición de equilibrio es posible asumir las siguientes condiciones para realizar los cálculos:
+	
+	\begin{equation}
+		f_3 = \mathbf{0}
+		\label{eq:f3}
+	\end{equation}
+	\begin{equation}
+		n_3 = \mathbf{0}
+		\label{eq:n3}
+	\end{equation}
+	
+	En estas condiciones se refleja la inexistencia de fuerzas y torques afectando la dinámica del efector final.\\
+	\indent Se pueden ajustar además las condiciones iniciales en el movimiento del manipulador, debido a que el sistema de referencia seleccionado para el eslabón \{0\} o tierra es una referencia inmóvil, por lo que se cumplen las siguientes expresiones que limitan su velocidad y aceleración angulares a cero al no ser capaz de rotar. De esta forma se simplifica el trabajo con las ecuaciones de propagación de velocidades angulares.
+	
+	\begin{equation}
+		\omega_0 = \mathbf{0}
+		\label{eq:omega0}
+	\end{equation}
+	\begin{equation}
+		\dot{\omega}_0 = \mathbf{0}
+		\label{eq:domega0}
+	\end{equation}
+	
+	\subsection{Formalización del modelo}
+	
+	\subsubsection{Obtención de la Matriz de Transformación Final}
+		
+	Para la obtención de la Matriz de Transformación del manipulador se sigue la metodología expresada en la sección \secrefblue{subsec:MatTrans}, para lo cual se obtienen los parámetros DH del manipulador. Las articulaciones del manipulador corresponden a las uniones 1 y 3, lo cual es posible definirlo debido a que presentan ángulos $\theta_1$ y $\theta_2$ correspondientemente. La unión 2 corresponde al offset anteriormente mencionado por lo que no presenta ningún parámetro variable.\\
+	\indent La Tabla \ref{tab:dh_params} muestra los parámetros DH para el manipulador robótico:
+		
+		\begin{table}[h]
+			\centering
+			\caption{Parámetros Denavit-Hartenberg}
+			\label{tab:dh_params}
+			\begin{tabular}{ccccc}
+				\toprule
+				\textbf{Unión} & $a_{i-1}$ & $\alpha_{i-1}$ & $d_i$ & $\theta_i$ \\
+				\midrule
+				1 & $L_1$ & 0 & 0 & $\theta_1$ \\
+				2 & 0 & $90^\circ$ & 0 & 0 \\
+				3 & $L_3$ & 0 & $L_2$ & $\theta_2$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		A través de la obtención de estos parámetros es posible confeccionar las matrices de transformación correspondientes para concatenar cada una de las uniones y de esta forma obtener la posición y orientación del efector final con respecto a tierra para cualquier combinación de ángulos de $\theta_1$ y $\theta_2$.\\		
+		\indent La matriz de transformación del efector final con respecto a tierra es:
+		
+		\begin{equation}
+			^0_3T = 
+			\begin{bmatrix}
+				\cos\theta_1 \cos\theta_2 & -\cos\theta_1 \sin\theta_2 & -\sin\theta_1 & L_3 \cos\theta_1 \cos\theta_2 - L_2 \sin\theta_1 \\
+				\cos\theta_2 \sin\theta_1 & -\sin\theta_2 \sin\theta_1 & \cos\theta_1 & L_2 \cos\theta_1 + L_3 \cos\theta_2 \sin\theta_1 \\
+				-\sin\theta_2 & -\cos\theta_2 & 0 & L_1 + L_3 \sin\theta_2 \\
+				0 & 0 & 0 & 1
+			\end{bmatrix}
+			\label{eq:transform_matrix}
+		\end{equation}
+		
+		\subsubsection{Obtención del Modelo Dinámico}
+	Para la obtención del modelo dinámico del sistema, se procederá como se explica en la sección \secrefblue{subsec:NE} a través del método iterativo de Newton - Euler.\\
+	\indent Siguiendo la metodología expresada en la sección \secrefblue{sec:ItAd}, se obtienen los siguientes vectores de fuerza y momento para cada eslabón:
+	
+	\begin{equation}
+		{}^1 F_1 =
+		\begin{bmatrix}
+			- m_1 \left( l_1 \dot{\theta}_1^2 - g \sin(\theta_1) \right) \\
+			m_1 \left( \ddot{\theta}_1 l_1 + g \cos(\theta_1) \right) \\
+			0
+		\end{bmatrix}
+	\end{equation}
+	\begin{equation}
+		{}^2 F_2 =
+		\begin{bmatrix}
+			- m_2 \left( \dot{\theta}_2^2 l_3 + \cos(\theta_2) \left( l_1 \dot{\theta}_1^2 - g \sin(\theta_1) \right) + \dot{\theta}_1^2 l_3 \cos^2(\theta_2) \right) \\
+			m_2 \left( \ddot{\theta}_2 l_3 + \sin(\theta_2) \left( l_1 \dot{\theta}_1^2 - g \sin(\theta_1) \right) + \frac{\dot{\theta}_1^2 l_3 \sin(2\theta_2)}{2} \right) \\
+			m_2 \left( \ddot{\theta}_1 l_1 + g \cos(\theta_1) + \ddot{\theta}_1 l_3 \cos(\theta_2) - 2 \dot{\theta}_1 \dot{\theta}_2 l_3 \sin(\theta_2) \right)
+		\end{bmatrix}
+	\end{equation}
+	\begin{equation}
+		{}^1 N_1 =
+		\begin{bmatrix}
+			0 & 0 & 0 
+			
+		\end{bmatrix}^T
+	\end{equation}
+	\begin{equation}
+		{}^2 N_2 =
+		\begin{bmatrix}
+			0 & 0 & 0 
+			
+		\end{bmatrix}^T
+	\end{equation}
+	
+	Luego realizando las iteraciones hacia detrás y extrayendo la componente $\hat{Z}$ del ${}^{i}\hat{n}_i$ es posible obtener los torques de las uniones:
+
+	\begin{equation}
+		\begin{aligned}
+			\tau_1 &= l_1 m_1 \left( \ddot{\theta}_1 l_1 + g \cos(\theta_1) \right) + 
+			l_1 m_2 \left( \ddot{\theta}_1 l_1 + g \cos(\theta_1) + \ddot{\theta}_1 l_3 \cos(\theta_2) - 2 \dot{\theta}_1 \dot{\theta}_2 l_3 \sin(\theta_2) \right) \\
+			&\quad + l_3 m_2 \cos(\theta_2) \left( \ddot{\theta}_1 l_1 + g \cos(\theta_1) + \ddot{\theta}_1 l_3 \cos(\theta_2) - 2 \dot{\theta}_1 \dot{\theta}_2 l_3 \sin(\theta_2) \right)
+		\end{aligned}
+		\label{eq:tau_1}
+	\end{equation}
+	\begin{equation}
+		\tau_2 =
+		l_3 m_2 \left( \ddot{\theta}_2 l_3 + \sin(\theta_2) \left( l_1 \dot{\theta}_1^2 - g \sin(\theta_1) \right) + \frac{\dot{\theta}_1^2 l_3 \sin(2 \theta_2)}{2} \right)
+		\label{eq:tau2}
+	\end{equation}
+	
+	\subsection{Parametrización del modelo}
+	
+	Asignando los valores obtenidos en la Tabla \ref{tab:parametros} de parámetros del sistema es posible parametrizar el sistema y llevarlo de un modelo genérico a un modelo centrado en las condiciones del proyecto. Se obtiene el modelo siguiente:
+
+
+	\begin{equation}
+		\begin{split}
+			\begin{bmatrix}
+				\tau_1 \\
+				\tau_2 
+			\end{bmatrix}
+			&=
+			\begin{bmatrix}
+				0.01 + 0.105 \cdot \cos \theta_2 & 0 \\
+				0 & 0.018 
+			\end{bmatrix} 
+			\begin{bmatrix}
+				\ddot{\theta_1}  \\
+				\ddot{\theta_2}  
+			\end{bmatrix}
+			+
+			\begin{bmatrix}
+				-0.184 \dot{\theta_1}\dot{\theta_2} \sin \theta_2 \\
+				(0.002 + 0.045 \sin 2\cdot \theta_2)\dot{\theta_1}^2
+			\end{bmatrix}
+			\\
+			&\quad +
+			\begin{bmatrix}
+				(0.646 + 0.132 \cos \theta_2) \cos \theta_1 \\
+				-0.132 \sin \theta_1
+			\end{bmatrix}
+		\end{split}
+	\label{eq:moddd}
+	\end{equation}
+	
+	El sistema se expresa empleando la ecuación de movimiento en forma canónica \eqrefblue{eq:res}.
+	\subsubsection{Linealización del modelo obtenido}
+	
+	Se parte del modelo obtenido a través de la parametrización del modelo genérico obtenido a través del método Newton-Euler para formulación dinámica \eqrefblue{eq:moddd}. Debido a la no linealidad del mismo se hace necesario realizar una linealización alrededor del punto de equilibrio, para esta forma obtener un modelo en espacio de estados linealizado de la forma:
+	
+	
+	\begin{equation}
+		\mathbf{\dot{X'}} = A \mathbf{X'} + B \mathbf{U'}
+	\end{equation}
+	
+	\begin{equation}
+		\mathbf{Y'} = C \mathbf{X'} + D \mathbf{U'}
+	\end{equation}
+	
+	Para ello es necesario plantear las variables de estado del sistema la siguiente forma sustituyendo los valores de las masas y longitudes de los eslabones:
+	\begin{align}
+		x_1 &= \theta_1(t) \\
+		x_2 &= \theta_2(t) \\
+		x_3 &= \dot{\theta}_1(t) \\
+		x_4 &= \dot{\theta}_2(t)
+	\end{align}
+	
+	El modelo no lineal de segundo orden queda de la siguiente forma:
+	\begin{equation}
+		\dot{x}_1 = x_3
+	\end{equation}
+	\begin{equation}
+		\dot{x}_2 = x_4
+	\end{equation}
+	\begin{equation}
+			\dot{x}_3 = \frac{62.55 \cdot x_3 \cdot x_4 \cdot \sin(x_2) - 9.8 \cdot \cos(x_1) \cdot (1.35 \cdot \cos(x_2) + 6.6) + \tau_1}{53.55 \cdot \cos(x_2) + 108.9} \\
+			\quad
+		\label{eq:model}
+	\end{equation}
+	\begin{equation}
+		\dot{x}_4 = 0.548 \cdot \tau_2 -4.938 \cdot x_2^2 \cdot \left(0.5 \cdot \sin(2.0 \cdot x_3) + 2.475\right) + 7.259 \cdot \sin(x_1)
+		\label{eq:model2}
+	\end{equation}
+	
+	Por tanto la dinámica del sistema no lineal se puede describir a través de la siguiente expresión:
+	
+	\begin{equation}
+		\frac{d\vec{x}}{dt} = F(\vec{x}) + G(\vec{x}) \cdot \vec{u} 
+	\end{equation}
+	donde $\vec{x}$ corresponde al vector de estados del sistema anteriormente mencionado, $\frac{d\vec{x}}{dt}$ es la derivada del estado con respecto al tiempo, correspondiente a la rapidez variación del sistema en el tiempo, $F(\vec{x})$ describe la dinámica del sistema sin considerar las acciones de control y $G(\vec{x}) \cdot u$ representa como afecta la acción de control $u$ en la evolución del sistema, donde $G(\vec{x})$ es la matriz que caracteriza la influencia de $u$ en cada una de las salidas.\\
+	\indent Sustituyendo con las expresiones anteriormente obtenidas se da como resultado la siguiente relación:
+	
+	\begin{equation}
+		\begin{split}
+			\begin{bmatrix}
+				\dot{x}_1 \\
+				\dot{x}_2 \\
+				\dot{x}_3 \\
+				\dot{x}_4
+			\end{bmatrix}
+			&=
+			\begin{bmatrix}
+				x_3 \\
+				x_4 \\
+				\frac{62.55 \cdot x_3 \cdot x_4 \cdot \sin(x_2) - 1.0 \cdot g \cdot \cos(x_1) \cdot (1.35 \cdot \cos(x_2) + 6.6)}{53.55 \cdot \cos(x_2) + 108.9} \\
+				- 4.938 \cdot x_2^2 \cdot \left(0.5 \cdot \sin(2.0 \cdot x_3) + 2.475\right) + 0.7407407 \cdot g \cdot \sin(x_1)
+			\end{bmatrix} \\
+			&\quad +
+			\begin{bmatrix}
+				0 & 0 \\
+				0 & 0 \\
+				\frac{1}{53.55 \cdot \cos(x_2) + 108.9} & 0 \\
+				0 & 0.548
+			\end{bmatrix}
+			\begin{bmatrix}
+				\tau_1 \\
+				\tau_2
+			\end{bmatrix}
+		\end{split}
+	\end{equation}
+	
+	Procedemos a la linealización del modelo aproximando $\mathbf{f}(\vec{x})$ por una expansión en series de Taylor alrededor de un punto de equilibrio $\mathbf{x}_{eq}$.
+	Al estar trabajando en el equilibrio se considera que las acciones de control no se encuentran actuando sobre el sistema, por lo que:
+	\begin{equation}
+		\boldsymbol{\vec{u}_{eq} = 0} \therefore \vec{x}_{eq} = \mathbf{0} \in \mathbb{R}^4
+	\end{equation}
+	
+	Por lo que en consecuencia:
+	\begin{equation}
+		\begin{bmatrix}
+			\bar{x}_1 \\
+			\bar{x}_2 \\
+			\bar{x}_3 \\
+			\bar{x}_4
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0 \\
+			0 \\
+			0 \\
+			0
+		\end{bmatrix}
+	\end{equation}
+	
+	en esta expresión la nomenclatura $\bar{x}_i$ significa que las variables de estado se encuentran en el punto de equilibrio del sistema. Estos puntos de equilibrio pueden ser encontrados igualando a cero las derivadas de la ecuación de sistema $	\frac{dF(\vec{x})}{dt} = 0$. \\
+	\indent Directamente de esta relación se pueden obtener los siguientes resultados:
+	\begin{equation}
+		\bar{x}_3 = 0 ; \bar{x}_4 = 0
+	\end{equation}
+	
+	luego del análisis de \eqrefblue{eq:model} se tiene que:
+	
+	\begin{equation}
+		\frac{- 1.0 \cdot g \cdot \cos(x_1) \cdot (1.35 \cdot \cos(x_2) + 6.6}{53.55 \cdot \cos(x_2) + 108.9} = 0
+	\end{equation}
+	
+	por lo que:
+	
+	\begin{equation}
+		\cos(x_1) = 0 \rightarrow x_1 = \frac{n \cdot \pi}{2} ; n \in Z
+	\end{equation}
+	
+	del análisis de \eqrefblue{eq:model2} se tiene que:
+	
+	\begin{equation}
+		0.7407 \cdot g \cdot \sin(x_1) - 12.35 \cdot {x_2}^2 = 0 \quad \rightarrow \quad x_2 = 0.766 \quad \text{para} \quad x_1 = \frac{\pi}{2}
+	\end{equation}
+	
+	por tanto el vector de estado en el equilibrio es el siguiente, teniendo en cuenta que se toma $n$ = 1:
+	
+	\begin{equation}
+		\vec{X}_{eq} = \vec{O} = 
+		\begin{bmatrix}
+			\bar{x}_1 \\
+			\bar{x}_2 \\
+			\bar{x}_3 \\
+			\bar{x}_4
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			\frac{\pi}{2} \\
+			0.7666 \\
+			0 \\
+			0
+		\end{bmatrix}
+	\end{equation}
+	
+	Se plantea a continuación el modelo incremental 
+	
+	\begin{equation}
+		\frac{d \delta \vec{x}(t)}{dt} = \frac{\partial F(\vec{x})}{\partial x} \delta \vec{x}(t) + G(\vec{O}) \cdot \delta \vec{u}(t)
+	\end{equation}
+	
+	donde $\frac{\partial F(\vec{x})}{\partial x}$ es la matriz Jacobiana del modelo no lineal obteniéndose:
+	
+	\begin{equation}
+		J(\vec{X}_{eq}) = 
+		\begin{bmatrix}
+			0 & 0 & 1 & 0 \\
+			0 & 0 & 0 & 1 \\
+			J_{31} & J_{32} & J_{33} & J_{34} \\
+			J_{41} & J_{42} & J_{43} & 0
+		\end{bmatrix}
+	\end{equation}
+	
+	donde:
+	\begin{equation}
+		J_{3,1} = \frac{9.8 s_2 \left(1.35 c_2 + 6.6 \right)}{53.55 c_2 + 108.9}
+	\end{equation}
+	
+	\begin{equation}
+			J_{3,2} = \frac{13.23 c_1 s_2 + 62.55 x_3 x_4 c_2}{53.55 c_2 + 108.9} \quad - \frac{53.55 s_2 \left(9.8 c_1 \left(1.35 c_2 + 6.6 \right) - 62.55 x_3 x_4 s_2 \right)}{\left(53.55 c_2 + 108.9 \right)^2}
+	\end{equation}
+	\begin{equation}
+		J_{3,3} = \frac{62.55 x_4 s_2}{53.55 c_2 + 108.9}
+	\end{equation}
+	\begin{equation}
+		J_{3,4} = \frac{62.55 x_3 s_2}{53.55 c_2 + 108.9}
+	\end{equation}
+	\begin{equation}
+		J_{4,1} = 7.259 c_1
+	\end{equation}
+	\begin{equation}
+		J_{4,2} = -9.876 x_2 \left(c_3s_3 + 2.475 \right)
+	\end{equation}
+	\begin{equation}
+		J_{4,3} = -4.938 x_2^2 ((c_3)^2-(s_3)^2)
+	\end{equation}
+	
+	con la finalidad de simplificar las expresiones se emplea la nomenclatura $c_i$ y $s_i$ las cuales representan las funciones trigonométricas coseno y seno respectivamente. Llevando estas expresiones a las condiciones de equilibrio del sistema para la linealización obtenemos que:
+	
+	\begin{equation}
+		J(\vec{X}_{eq}) = 
+		\begin{bmatrix}
+			0 & 0 & 1 & 0 \\
+			0 & 0 & 0 & 1 \\
+			0.5032 & 0 & 0 & 0 \\
+			0 & -18.73 & -2.902 & 0
+		\end{bmatrix}
+	\end{equation}
+	
+	Por lo que finalmente obtenemos el siguiente modelo en espacio de estados linealizado alrededor del punto de equilibrio:
+	
+	\begin{equation}
+		\begin{bmatrix}
+			\dot{x}_1 \\
+			\dot{x}_2 \\
+			\dot{x}_3 \\
+			\dot{x}_4
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			0 & 0 & 1 & 0 \\
+			0 & 0 & 0 & 1 \\
+			0.5032 & 0 & 0 & 0 \\
+			0 & -18.73 & -2.902 & 0
+		\end{bmatrix}
+		\begin{bmatrix}
+			x_1 \\
+			x_2 \\
+			x_3 \\
+			x_4
+		\end{bmatrix}
+		+
+		\begin{bmatrix}
+			0 & 0 \\
+			0 & 0 \\
+			0.0067 & 0 \\
+			0 & 0.548
+		\end{bmatrix}
+		\begin{bmatrix}
+			\tau_1 \\
+			\tau_2
+		\end{bmatrix}
+	\end{equation}
+	
+	\begin{equation}
+		Y = 
+		\begin{bmatrix}
+			1 & 0 & 0 & 0 \\
+			0 & 1 & 0 & 0 \\
+			0& 0 & 1 & 0 \\
+			0 & 0 & 0 & 1 \\
+		\end{bmatrix}
+		\begin{bmatrix}
+			x_1 \\
+			x_2 \\
+			x_3 \\
+			x_4
+		\end{bmatrix}	
+		+
+		\begin{bmatrix}
+			0 & 0 \\
+			0 & 0 \\
+		\end{bmatrix}
+	\end{equation}
+	
+	\subsubsection{Análisis de estabilidad del sistema}
+	
+	Con la finalidad de aplicar las distintas leyes de control sobre el sistema se realizará un análisis de estabilidad al sistema para analizar las posibles inestabilidades que pueden haber surgido luego de la linealización.\\
+	\indent Para aplicar una ley de control por retroalimentación del vector de estados a un sistema lineal, se debe verificar la condición necesaria y suficiente de controlabilidad. Formalmente, el par $(A,B)$ debe ser controlable.\\
+	\indent El sistema se considerará completamente controlable si y solo si la matriz de controlabilidad $M$ presenta rango máximo.
+	
+	\begin{equation}
+		M = \begin{bmatrix}
+			B & AB & A^2B & \cdots & A^{n-1}B
+		\end{bmatrix}
+		\label{eq:controlability_matrix}
+	\end{equation}
+	
+	donde la matriz $A$ es la matriz de transición linealizada y la matriz $B$ es la matriz de entrada también obtenida del modelo lineal.\\
+	\indent El criterio de controlabilidad se cumple si el rango de la matriz de controlabilidad $M$ coincide con el número de variables de estado del sistema de la forma:
+	
+	\begin{equation}
+		\text{rank}(M) = n = 4
+		\label{eq:rank_condition}
+	\end{equation}
+	
+	Para la resolución del problema de controlabilidad se ha empleado el algoritmo presente en el Anexo \ref{anexo:Script1} donde se obtiene que para el presente sistema la matriz de controlabilidad $M$ se calcula como:
+	
+	\begin{equation}
+		M = \begin{bmatrix}
+			B & AB & A^2B & A^3B
+		\end{bmatrix}
+	\end{equation}
+	
+	Obteniéndose:
+	
+	\begin{equation}
+		M = \begin{bmatrix}
+			0 & 0 & 0.0067 & 0 & 0 & 0 & 0.0168 & 0 \\
+			0 & 0 & 0 & 0.5480 & -0.0194 & 0 & 0 & -10.2640 \\
+			0.0067 & 0 & 0 & 0 & 0.0168 & 0 & 0 & 0 \\
+			0 & 0.5480 & -0.0194 & 0 & 0 & -10.2640 & 0.3155 & 0
+		\end{bmatrix}
+		\label{eq:control_matrix}
+	\end{equation}
+	
+	Por lo que se cumple la condición necesaria y suficiente de controlabilidad pudiéndose asegurar que el sistema es totalmente controlable.\\
+	\indent Este resultado conlleva que es posible llevar el sistema desde un estado con condiciones iniciales $x(t0)$ hasta un estado final $x(tf)$ en un tiempo finito.
+	
+	\subsection{Resolución del modelo}
+	
+	Se empleó el programa de MatLab® \citep{MatLab} como herramienta para la simulación y el análisis de los experimentos que se tratan en el presente proyecto. Generalmente para simular un sistema no lineal en MatLab® se necesitan dos programas: el programa de simulación en el cual se definen los elementos básicos de la simulación, como son el tiempo de simulación, condiciones iniciales y el algoritmo de simulación a usar, y el modelo a simular, en el cual se plantean explícitamente las ecuaciones diferenciales asociadas al sistema de control.\\
+	\indent El programa de simulación consiste en un conjunto lógico de instrucciones de ejecución secuencial denominado script, y el modelo a simular se presenta por medio de un programa o función (function en Matlab®), el cual tiene dos parámetros de entrada los cuales son el tiempo de simulación y la variable de estado.
+	
+	\subsubsection{Comparación entre el sistema no-lineal y el linealizado}
+	
+	Para ambos sistemas se estimuló su entrada con un paso escalón de magnitud necesaria para que el sistema viajara desde la posición de equilibrio hasta el punto donde ambas articulaciones se encuentran rotadas 90 grados con respecto a la posición de origen. Se obtienen las distintas respuestas de las salidas del sistema donde en las gráficas superiores se encuentran las posiciones angulares de ambos servomotores, y en consecuencia la posición de cada articulación y en las gráficas inferiores se encuentran las velocidades que alcanzan las articulaciones en el tiempo consecuencia de los torques ejercidos sobre ellas.\\
+	\indent En la Figura \figrefblue{fig:ComparationN} se observa la comparación entre el modelo no lineal y el modelo linealizado teniendo en cuenta condiciones iniciales de posición y velocidad nulas.
+	
+	\begin{figure}[h]
+		\centering  % Centra la figura horizontalmente
+		\includegraphics[width=\textwidth]{Comparacion IC nulas}  % Usa el ancho completo de la línea de texto
+		\caption{Comparación entre sistema no lineal y sistema linealizado con condiciones iniciales nulas.}
+		\label{fig:ComparationN}
+	\end{figure}
+	
+	\indent El modelo linealizado sigue la dinámica del sistema no lineal, aunque existen pequeñas variaciones en la etapa transitoria, debido a que ha sido linealizado alrededor de un punto de equilibrio. Se propone para trabajos futuros la ampliación del proyecto con la linealización del sistema alrededor de una trayectoria de referencia, obteniéndose de esta forma una mayor exactitud en los resultados.\\
+	\indent Ante la variación de las condiciones iniciales ambos sistemas continúan teniendo un comportamiento similar. La Figura \figrefblue{fig:ComparationNN} representa los resultados obtenidos como la respuesta al simular ante condiciones iniciales aleatorias no nulas.\\
+	\indent Para considerar la aleatoriedad de las condiciones iniciales se ha impuesto que se encuentren dentro del espacio de trabajo del manipulador y dentro del ángulo de rotación de los servomotores ($ 0 \leq \theta_1 , \theta_2 \leq \pi$).
+	
+	\begin{figure}[h!]
+		\centering  % Centra la figura horizontalmente
+		\includegraphics[width=\textwidth]{Comparacion IC no nulas}  % Usa el ancho completo de la línea de texto
+		\caption{Comparación entre sistema no lineal y sistema linealizado con condiciones iniciales no nulas.}
+		\label{fig:ComparationNN}
+	\end{figure}
+	
+	\subsection{Validación del modelo}
+	
+	Se realiza la validación de cada uno de las etapas de modelado tratadas en el capítulo para corroborar que cada etapa de la obtención del modelo dinámico ha sido realizado correctamente y con el rigor matemático necesario.
+	
+	\subsubsection{Validación del modelo cinemático obtenido}
+	
+	Es posible corroborar la correcta selección de los parámetros simulando el manipulador robótico. Existen diversos métodos para su simulación, entre los que se encuentra el entorno Coppelia.Sim anteriormente mencionado, sin embargo se utilizará en el estudio la librería de MatLab® “Robotics Toolbox” \citep{PC}, implementada por Peter Corke, la cual nos permite simular manipuladores robóticos de varios grados de libertad con facilidad introduciendo solamente cada una de las uniones con sus respectivos parámetros DH, además de realizar el análisis de cinemática directa e inversa sobre ellos.\\
+	\indent La Figura \figrefblue{fig:Manipulator_Sim} muestra los resultados de la simulación, los cuales son coincidentes con los parámetros obtenidos.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.8\textwidth]{Manipulator_Sim}
+		\caption{Simulación del manipulador robótico en el entorno MatLab®}
+		\label{fig:Manipulator_Sim}
+	\end{figure}
+	
+	
+	La matriz de transformación obtenida revela algunas características del manipulador, primeramente nos describe los límites de trabajo del manipulador dadas las longitudes de las articulaciones, y a partir de estas es posible obtener el espacio de trabajo del robot, definido como el volumen de espacio el cual puede alcanzar el efector final, lo cual es vital para la generación de trayectorias, ya que para que exista una solución el punto destino del efector final debe encontrarse comprendido dentro del espacio de trabajo, Figura \figrefblue{fig:Workspace}.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{Workspace}
+		\caption{Espacio de trabajo del Manipulador.De izquierda a derecha: Plano XZ, Perspectiva, Plano XY.}
+		\label{fig:Workspace}
+	\end{figure}
+	
+	\subsubsection{Validación del modelo dinámico obtenido}
+	
+	El análisis dinámico del manipulador robótico de 2 GDL nos entrega importante información del sistema con el que se trabaja. Se obtienen dos ecuaciónes diferenciales no lineales de segundo orden, por lo que el sistema resultante se considera un sistema no lineal de cuarto orden. El sistema se define como un sistema MIMO constando de dos entradas, los torques que se deben aplicar a cada una de las articulaciones y cuatro salidas correspondientes a las posiciones y velocidades de cada eslabón. Si comparamos ambas expresiones con la expresión generalizada del movimiento de un manipulador robótico expresada en \eqrefblue{eq:res} y reorganizando las expresiones obtenidas, se puede corroborar que el sistema sigue la formulación canónica correcta obteniéndose que:
+	
+	\begin{equation}
+		H(\theta) = 
+		\begin{bmatrix}
+			(l1)^2(m1+m2)+l3(\cos(\theta_2)l1m2+\cos(\theta_2)l1+l3)& 0 \\
+			0 & (l3)^2(m2)^2
+		\end{bmatrix}
+	\end{equation}
+	\begin{equation}
+		C(\theta,\dot{\theta}) = 
+		\begin{bmatrix}
+			-2\dot{\theta_1}\dot{\theta_2}l3\sin(\theta_2)(1+l1m2)\\
+			(\dot{\theta_1})^2(l3m2l1+l3(\sin(2\theta_2))/2)
+		\end{bmatrix}
+	\end{equation}
+	\begin{equation}
+		\tau_{g}(\theta) =
+		\begin{bmatrix}
+			g(l1\cos(\theta_1)(m1+m2)+l3m2\cos(\theta_1)\cos(\theta_2))\\
+			-g(\sin(\theta_1)l3m2)
+		\end{bmatrix}
+	\end{equation}
+	
+	La estructura no lineal de \eqrefblue{eq:tau_1} y \eqrefblue{eq:tau2} hacen inevitable la necesidad de realizar una linealización sobre el sistema obtenido. A pesar de que el control predictivo tiene la posibilidad de trabajar con sistemas no lineales, sale del espacio de trabajo del proyecto la implementación de un controlador para el sistema no lineal. Por otro lado, para hacer posible la aplicación de técnicas de control lineal con el objetivo de comparar los resultados con otros tipos de  control se hace necesaria la linealización del sistema no lineal alrededor de puntos de operación específicos. Así, además, se consigue disminuir en cierta medida los altos costos computacionales del proceso.
+	
+	\subsubsection{Validación de la Resolución realizada}
+	
+	Se propone para el segundo caso, ya que este parte de condiciones iniciales no nulas el análisis de residuos. Los valores de residuo se obtienen a partir de la resta de la salida obtenida del modelo no lineal, con la salida que genera el modelo linealizado. Observando la Figura \figrefblue{fig:Residuos} que representa los residuos de las distintas variables del modelo, se puede apreciar que el error en casi todo momento es bajo y tiende a valores próximos a 0. Esto demuestra que el modelo hallado aproxima las dinámicas del sistema no lineal, a pesar de haber linealizado solamente alrededor del punto de equilibrio del sistema.
+		
+	\begin{figure}[h!]
+		\centering  % Centra la figura horizontalmente
+		\includegraphics[width=0.9\textwidth]{Residuos}  % Usa el ancho completo de la línea de texto
+		\caption{Gráficos de Residuos de las variables del sistema}
+		\label{fig:Residuos}
+	\end{figure}
+
+	\subsection{Conclusiones del Capítulo}
+	
+	En el presente capítulo se abordó el modelado dinámico del brazo robótico 2R no planar mediante el método de Newton-Euler, considerando sus parámetros geométricos y las características del servomotor empleado. Se validó el modelo obtenido mediante herramientas de simulación de alta fiabilidad, confirmando la precisión de los parámetros DH. La linealización alrededor del punto de equilibrio permitió obtener un modelo lineal en espacio de estados, el cual simplifica la problemática y permite la incorporación de técnicas de control lineales al estudio reduciendo ampliamente los costos computacionales finales. Se demuestra además que el modelo linealizado imita la dinámica no lineal con ligeras variaciones debido a haber sido trabajado únicamente sobre su punto de equilibrio, operando dentro del rango de trabajo de los servomotores ($0 \leq \theta_i \leq \pi$). El capítulo establece así una base metodológica robusta para el diseño de controladores en manipuladores robóticos, destacando la viabilidad del enfoque para sistemas más complejos.\\
+	\indent Estos resultados brindan un comienzo certero para el siguiente capítulo donde se abordará la implementación de un controlador predictivo basado en modelo (MPC) para el sistema teniendo en cuenta una serie de escenarios variados, de forma que sea posible comprobar la exactitud del mismo, y compararlo con otras técnicas de control clásicas. Se buscará en todo momento minimizar la función de costo la cual se encontrará principalmente centrada en disminuir los consumos energéticos del robot y en maximizar la exactitud y precisión del mismo para de esta forma cumplir con el objetivo del trabajo.
+	
+	\newpage
+	\addcontentsline{toc}{section}{Capítulo 3: Síntesis de Controlador predictivo Robot 2 GDL MPC}
+	\section*{Capítulo 3} 
+	\setcounter{equation}{0} 
+	\setcounter{section}{3}
+	\setcounter{subsection}{0}
+	\section*{Síntesis de Controlador predictivo Robot 2 GDL MPC}
+	\subsection{Implementación del Controlador Predictivo basado en Modelo (MPC)}
+	\label{sec:Tabla}
+	
+	En \citep{dompc2023} se expresan los principales desafíos que presenta el control predictivo en la actualidad.
+		
+	\begin{table}[h]
+		\centering
+		\caption{Comparación de toolboxes MPC avanzados}
+		\label{tab:comparativa}
+		\begin{tabular}{p{2.25cm}p{3.5cm}p{3.5cm}p{3.5cm}p{3.5cm}}
+			\toprule
+			\textbf{Herramienta} & \textbf{Control Orientado a Modelo no Disponible} & \textbf{Implementación en sistema físico dificil de realizar} & \textbf{Prototipado rapido es complicado} & \textbf{Documentación existente} \\
+			\midrule
+			
+			\textbf{do-mpc} & 
+			\begin{itemize}
+				\item [+] ONNX
+				\item [+] Muestreo para identificación de sistemas
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Interfaz OPC UA
+				\item [-] Sin generación de código
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Interfaz en Python
+				\item [+] Inicio rápido y alta personalización
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Extensa
+				\item [+] Formulacion de modelo y controlador accesible
+			\end{itemize} \\
+			
+			\addlinespace
+			
+			\textbf{acados} & 
+			\begin{itemize}
+				\item [-] No se describe ninguna solución
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Generación de código en HW destino
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Implementación modular
+			\end{itemize} & 
+			\begin{itemize}
+				\item [-] Escasa
+			\end{itemize} \\
+			
+			\addlinespace
+			
+			\textbf{GRAMPC} & 
+			\begin{itemize}
+				\item [-] No se describe ninguna solución
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Interfaz en Python
+				\item [+] Interfaz en OPC UA
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Generación de código en HW destino
+			\end{itemize} & 
+			\begin{itemize}
+				\item [-] Ejemplos pero escasa documentación
+			\end{itemize} \\
+			
+			\addlinespace
+			
+			\textbf{Matlab® MPC} & 
+			\begin{itemize}
+				\item [+] Linear System Identification Toolbox
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Generación de código en HW destino
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Interfaz de Matlab®
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Amplia documentación y ejemplos.
+			\end{itemize} \\
+			
+			\addlinespace
+			
+			\textbf{OpEn} & 
+			\begin{itemize}
+				\item [-] No se describe ninguna solución
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Generación de código en HW destino
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Controlador personalizable
+			\end{itemize} & 
+			\begin{itemize}
+				\item [+] Amplia documentación y ejemplos
+			\end{itemize} \\
+			
+			\bottomrule
+		\end{tabular}
+		
+		\vspace{3pt}
+		\footnotesize
+		\begin{itemize}
+			\item (+) Ventaja \quad (-) Limitación
+		\end{itemize}
+	\end{table}
+	
+	Entre ellos los que más destacan son la poca disponibilidad de modelos debido a los altos costos de modelado o modelos no útiles para la optimización; la complejidad para desarrollar los algoritmos MPC en sistemas físicos debido a la necesidad de altos niveles conocimientos de programación y recursos de hardware. Por otro lado expone que la obtención de un prototipo es difícil para controladores predictivos avanzados debido a la necesidad de experiencia para su diseño y por último los resultados obtenidos por el controlador no son reproducibles ni reutilizables debido a que el código implementado, el software utilizado o el modelo del sistema no son accesibles al público o se encuentran poco documentados. En el artículo mencionado se exponen las principales soluciones a las problemáticas abarcadas las cuales han sido resumidas en la tabla comparativa \ref{tab:comparativa}. En esta se exponen los principales software disponibles en la actualidad para el control predictivo y como implementan sus soluciones ante los desafíos actuales.\\
+	\indent Para dar solución al caso de estudio se presenta la librería de Python “do\_mpc” \citep{dompc}. Este es un toolbox de código abierto para el control predictivo basado en modelo y la estimación del horizonte móvil. Facilita la formulación y solución eficiente de problemas tanto lineales como no lineales. La estructura modular implementada que será abarcada con profundidad en lo adelante contiene componentes de control, simulación y estimación que son fácilmente adaptables a muchas situaciones.
+	
+	\subsection{Estructuración del Proyecto}
+	
+	El programa de simulación \textit{off-line} fue programado en su totalidad en Python utilizando Visual Studio Code, editor de código fuente gratuito y de código abierto desarrollado por Microsoft \citep{VSC}, con el empleo de la librería “do\_mpc” para la creación y desarrollo del controlador, cuya estructura se definirá posteriormente. Otras librerías empleadas en el desarrollo del proyecto son \textit{numpy} para el trabajo con matrices y vectores, \textit{matplotlib} para la graficación de señales, \textit{scipy} con su función implementada $signal$ para la discretización del sistema lineal de ODEs y \textit{time} para tener una visión del costo computacional de cada simulación.\\
+	\indent El diagrama correspondiente a la Figura \figrefblue{fig:dompcStruct} muestra la estructura jerárquica de un proyecto típico implementado con do\_mpc. 
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.8\linewidth]{estruct}
+		\caption{Estructura de programa en do\_mpc implementado en Python.}
+		\label{fig:dompcStruct}
+	\end{figure}
+	
+	El proceso en su generalidad parte de definir el modelo matemático del sistema donde en él se encontrarán las dinámicas del proceso además de las restricciones y limitaciones implementadas. Una vez implementado el modelo, de él se subordinan las demás estructuras de la implementación, siendo la primera de estas el controlador MPC, donde se incluye la configuración del horizonte de predicción, función de costo y parámetros de optimización. Una vez implementado el controlador, se implementa el simulador del sistema, cuya principal función es la de emular el comportamiento del sistema real para la experimentación y realización de pruebas. La última estructura que conforma el proceso en lazo cerrado es el estimador de horizonte móvil, el cual no es mas que una extensión del optimizador implementado dentro del controlador, con el que se permite la estimación estados no medibles del sistema e incertidumbres. El módulo MPC opera en lazo cerrado, enviando señales de control  al simulador y a su vez enviando mediciones para el MHE, creando así un ciclo de control-observación. Los tres módulos mencionados envían datos los cuales son recolectados a través de la declaración de variables en el entorno de Python. A través de la recolección de estos datos en ciclo cerrado se nos permite conocer la veracidad de la respuesta implementada apoyándonos de los gráficos de la respuesta del sistema ante la entrada estimada.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{CL}
+		\caption{Diagrama de flujo de la implementación \textit{do\_mpc}.}
+		\label{fig:sisfun}
+	\end{figure}
+	
+	Como se muestra en el diagrama de flujo de la figura \figrefblue{fig:sisfun} en cada período de muestreo determinado por el tiempo de muestreo del sistema se captura el estado del sistema que se utilizan como condiciones iniciales con los que el controlador resuelve el problema de optimización basándose en la dinámica dada por el modelo interno.\\
+	\indent Se expondrá a continuación cada uno de estos módulos a detalle con la finalidad de conocer su funcionamiento.\\
+	\indent Debido a la no disponibilidad de un sistema físico para la realización de pruebas el sistema fue simulado a nivel experimental con el modelo dinámico obtenido, sin embargo se propone para futuros proyectos la vinculación entre el controlador implementado en Python y el prototipo implementado en Coppelia.Sim ya que estos software permiten la interacción entre sí.
+	
+	
+	\subsubsection{Modelo}
+
+	Representado con la clase Modelo dentro del entorno de do\_mpc, esta clase contiene toda la descripción del modelo, siendo quien integra al controlador, simulador y estimador. Para la creación del mismo se necesita ante todo definir el tipo de modelo a implementar que puede ser de tipo continuo o, describiendo este un sistema de ODEs o DAEs, o  discreto con un sistema de ecuaciones en diferencia.\\
+	\indent Para la configuración del modelo dentro del entorno se deben seguir una serie de pasos. Primeramente la introducción de las variables en el modelo, estas variables pueden ser entradas, salidas, parámetros o parámetros variables en el tiempo. Opcionalmente se permite introducir también expresiones auxiliares como funciones de variables anteriormente definidas. Estas expresiones pueden ser usadas para el monitoreo o ser reutilizadas como restricciones o dentro de la función de costo del sistema. Opcionalmente también permite introducir ecuaciones de medición de parámetros aunque se asume un sistema realimentado por defecto, lo cual para el presente proyecto será suficiente.\\
+	\indent Para finalizar la configuración del modelo se realiza la llamada del comando $Model.setup()$. De esta forma se configura el modelo y no se permite la realización de cambios futuros en los parámetros. \\	
+	\indent Todas las variables del modelo son accesibles como atributos de la clase, por lo que pueden ser empleadas a lo largo del programa para la definición de restricciones, configurar la función de costo y demás necesidades del usuario.\\
+	\indent La figura \figrefblue{fig:Model} define el diagrama de flujo para la creación del modelo en el software.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{Model}
+		\caption{Diagrama de flujo de la inicialización del modelo en \textit{do\_mpc}.}
+		\label{fig:Model}
+	\end{figure}
+
+	\subsubsection{Simulador}
+	
+	La clase del simulador permite la simulación de sistemas tanto en tiempo continuo como discreto. Para simular el sistema emplea la librería CasADi la cual es una biblioteca de código abierto creada para la optimización no lineal con soporte para disímiles métodos numéricos para realizar control sobre sistemas dinámicos y programación no lineal y cuadrática. Para la configuración e inicio del simulador primeramente se configura el mismo a través de las diferentes opciones que nos permite la librería. Entre los principales parámetros que nos permite configurar el simulador se encuentran el horizonte de predicción y el tiempo de muestreo del sistema, con lo que se configura la dinámica del controlador. Se diseñan las funciones para la creación de parámetros y parámetros variables en el tiempo para habilitar su uso. Finalmente se realiza la llamada del comando $Simulador.setup()$ para finalizar la configuración y evitar cambios futuros que afecten el proceso.\\
+	\indent Durante la simulación del algoritmo, primeramente el sistema en cada tiempo de muestreo, determinado por el período de muestreo del sistema el simulador toma el vector de variables de entrada del sistema, correspondiente a las condiciones del mismo en ese momento mediante el comando  $mpc.make\_step(x_0)$ devolviendo la acción de control para el vector de condiciones del sistema que fueron entregadas como argumento de la función, el algoritmo efectúa las acciones de optimización y se computa el próximo estado del sistema dada la acción de control escogida por el optimizador a través del comando $Simulador.make\_step(u)$ el cual su función es calcular:
+	\begin{equation*}
+		x_{k+1} = f(x_k,u_k,w_k), \quad y_k = h(x_k,v_k)
+	\end{equation*} 
+	donde $u_k$ es la entrada de control, $w_k$ el ruido de proceso la cual es una variable opcional en la configuración al igual que $v_k$, el ruido de medición.\\
+	\indent El diagrama de flujo del simulador se muestra en la Figura \figrefblue{fig:Simulador} a continuación:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{Simulador}
+		\caption{Diagrama de flujo del simulador \textit{do\_mpc}.}
+		\label{fig:Simulador}
+	\end{figure}
+	
+	
+	\subsubsection{Optimizador}
+	
+	El optimizador empleado por la plataforma es el Optimizador de Punto Interno (IPOPT). Este es un paquete de software abierto para optimización no lineal a gran escala. Resuelve problemas de programación no lineal con la siguiente formulación general:
+	
+	\[
+	\begin{array}{ll}
+		\min_{x \in \mathbb{R}^n} & f(x) \\
+		\text{s.a.} & g^L \leq g(x) \leq g^U \\
+		& x^L \leq x \leq x^U,
+	\end{array}
+	\]
+	donde $x \in \mathbb{R}^n$ son las variables de optimización con cotas inferiores $x^L$ y superiores $x^U$, donde $x^L \leq x^U$. $f$ simboliza la función objetivo. $g$ son las restricciones no lineales del modelo, con cotas inferiores y superiores $g^L \leq g^U$.
+
+	\subsubsection{Controlador}
+	
+	Configura el controlador predictivo. Este módulo extiende el uso del optimizador anteriormente mencionado. Para configurar el controlador es obligatorio tener definido el modelo del sistema con anterioridad. 
+	Para realizar la configuración del controlador MPC primeramente se configura el objetivo del control, esto conlleva ajustar la función de costo del sistema incluyendo además las restricciones necesarias y los límites superiores e inferiores de las variables en caso de ser necesario. En caso de presentar parámetros variables en el tiempo es necesario configurar el método para que estos se actualicen en cada iteración de la simulación.\\
+	\indent Para finalizar existen dos métodos de configuración del controlador. Esto puede ser realizado como se ha mencionado con anterioridad a través del comando $Controlador.setup()$. Sin embargo el controlador también permite un segundo método que entrega mayor nivel de personalización, el cual no será de utilidad en el proyecto.\\
+	\indent Antes de realizar la ejecución del programa se debe asegurar de proporcionar al controlador las condiciones iniciales del sistema para todas las variables involucradas.\\
+	\indent El diagrama de flujo de la implementación del controlador se muestra a continuación en la Figura \figrefblue{fig:Controller}:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{Controller}
+		\caption{Diagrama de flujo del controlador \textit{do\_mpc}.}
+		\label{fig:Controller}
+	\end{figure}
+	
+	
+
+	\subsubsection{Estimador (MHE)}
+	
+	El estimador MHE extiende la clase base del optimizador. Esta clase es principalmente empleada para configurar e implementar el estimador de horizonte móvil basado en la configuración de modelo anteriormente realizada.\\
+	\indent La clase se inicializa enviando una lista con los parámetros que deben ser estimados los cuales deben ser un subconjunto de los parámetros anteriormente definidos en el modelo. Esto permite definir parámetros que afecten el modelo externamente como podría ser la predicción del clima u otro grupo de parámetros internos.\\
+	\indent Los parámetros influyen en las ecuaciones del modelo en todos los instantes de tiempo pero son constantes en todo el horizonte, estos podrían introducirse como estados sin dinámica, pero esto aumentaría el número total de variables de optimización.\\
+	\indent Durante el proyecto se suponen todos los estados medibles en todo momento por lo que no surge la necesidad de estimar estados del sistema.
+
+	\subsection{Formulación base del problema caso de estudio}
+	\label{sec:Formulation}
+	La problemática principal es la minimización del consumo energético empleando técnicas de control predictivo. Para llevar a cabo el objetivo se pondrá a prueba el controlador diseñado en diferentes escenarios que serán descritos a detalle en futuras secciones y para corroborar la disminución energética se diseñará un controlador PID clásico el cual realizará las mismas tareas que el controlador predictivo con la finalidad de comparar resultados.\\
+	\indent Las restricciones que se deben tener en cuenta en todos los escenarios contemplan las restricciones de alcance del manipulador, donde el manipulador debe ser capaz de alcanzar todas las posiciones con exactitud evitando posiciones que se encuentren fuera del espacio de trabajo del manipulador. Se contemplan además restricciones de fuerza máxima, cumpliendo con lo establecido en la Tabla \ref{tab:sg90_specs}, de esta forma se asegura que las articulaciones en ningún momento excedan su capacidad máxima de torque previniendo daños y cerciorándose de presentar una operación segura.
+	
+	\subsubsection{Función de Coste base del sistema}
+	
+	Se persigue que la salida futura en el horizonte considerado siga una determinada señal de referencia de forma que se minimice el error existente entre la señal y el valor de referencia, al mismo tiempo se desea penalizar el esfuerzo de control requerido para hacerlo.\\
+	\indent El problema puede ser definido como: \textit{encontrar las variables óptimas de torque $\tau_1 , \tau_2$ y de velocidad angular $\omega_1 , \omega_2$ que minimizan el consumo energético total del sistema para $N$ trayectorias}. Matemáticamente puede formularse como:
+	
+	\begin{equation}
+		\min_{u = \tau_i(k)} \quad J =\sum_{l = 1}^{N} (\sum_{m=1}^{A}(\sum_{n = N_1}^{N_2}  \alpha [r(k+j|k) - y(k+j|k)]^2 + \sum_{i = 1}^{N_u} \beta [\Delta \omega_{l}(k+j-1)]^2))
+	\end{equation}
+	
+	donde en esta expresión $J$ representa la función de coste del sistema, $\alpha \, y \, \beta$ representan los pesos de cada término, representando la ponderación que se le asigna a cada uno, $A$ representa el número de articulaciones del manipulador, en este caso 2, $\Delta \omega_{i}(k+j-1)$ representa la variación de la velocidad angular de la articulación $l$ durante el horizonte de control $N_u$.\\
+	\indent No existe una ley para llevar a cabo la asignación de pesos en el sistema, por lo que esto normalmente se lleva a prueba y error hasta encontrar los valores que optimicen los más posible el comportamiento del sistema.
+	
+	\subsubsection{Restricciones Base}
+	
+	Como se mencionó con anterioridad existen una serie de restricciones las cuales pueden ser contempladas en todos los escenarios debido a su importancia para evitar que las variables adopten valores que carezcan de sentido físico o imposibles de alcanzarse.\\
+	\indent El sistema se encuentra sujeto a las siguientes restricciones:
+	\begin{equation}
+		0 \leq \theta_{i} \leq \pi \, para \, i = 1,2.
+	\end{equation}
+	\begin{equation}
+		0 \leq \tau_{i} \leq 1 \, [N \cdot m] \, para \, i = 1,2.
+	\end{equation}
+	\begin{equation}
+		0 \leq \omega_{i} \leq 8.72 \, [rad/s] \, para \, i = 1,2.
+		\label{eq:vel}
+	\end{equation}
+	
+	Los límites de la expresión \eqrefblue{eq:vel} se obtienen tomando el valor de la tabla anteriormente mencionada ($0.002\, seg \, por \, grado$) y realizando la conversión de unidad a $s^{-1}$.
+	
+	\subsection{Escenarios}
+	
+	La implementación del controlador se dividirá en dos momentos principales. Primeramente se realizará un análisis sin restricciones, se implementará el controlador predictivo formulado en la sección \secrefblue{sec:Formulation} sin limitaciones adicionales. De esta forma se comprueba el correcto funcionamiento del controlador. En un segundo momento se incorporarán restricciones adicionales y se trabajará principalmente en tres escenarios. Un primer escenario donde el objetivo será maximizar la precisión del controlador en el seguimiento de valores de referencia variables en el tiempo. Un segundo análisis trabajará con la robustez del controlador, limitando variaciones máximas de torque y velocidad en las articulaciones y como esto afecta la precisión del manipulador. Un tercer escenario, que será el de mayor estudio es minimizar el consumo energético del manipulador, donde se diseñarán diversas situaciones de control para observar como el controlador es capaz de realizar un control energéticamente más eficiente que un controlador PID implementado para analizar diferencias.\\
+	\indent Todas las simulaciones se han realizado con un tiempo de paso Ts = 0.04 debido a que el sistema analizado presenta dinámica rápida, por lo que tiempos mayores pueden conllevar que se pierda información importante de la etapa transitoria del sistema.\\
+	\indent Los parámetros de simulación se presentan en la siguiente Tabla \ref{tab:Sim}:
+	
+	
+	\begin{table}[h]
+		\centering
+		\caption{Parámetros de simulación}
+		\label{tab:Sim}
+		\begin{tabular}{lll}
+			\toprule
+			\textbf{Magnitud} & \textbf{Símbolo} & \textbf{Valor} \\
+			\midrule
+			Tiempo de muestreo (s)     & $t_s$ & 0.04 \\
+			Tiempo de simulación por trayectoria (s)      & $t_t$ & 20 \\
+			Tamaño del horizonte de predicción		 & $N_1,N_2$ & 3 \\
+			Tamaño del horizonte de control           		 & $N_u$ & 10 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\subsection{Controlador sin restricciones adicionales}
+	
+	Para el caso base sin restricciones adicionales se consideran las condiciones de trabajo mencionadas en la sección \secrefblue{sec:Formulation}. La función de coste del sistema sigue siendo la implementada en la formulación base:
+	
+	\begin{equation}
+		\min_{u = \tau_i(k)} \quad J =\sum_{l = 1}^{N} (\sum_{m=1}^{A}(\sum_{n = N_1}^{N_2}  \alpha [r(k+j|k) - y(k+j|k)]^2 + \sum_{i = 1}^{N_u} \beta [\Delta \omega_{l}(k+j-1)]^2))
+	\end{equation}
+	
+	y las restricciones base serán:
+	
+		\begin{equation}
+		0 \leq \theta_{i} \leq \pi \, para \, i = 1,2.
+	\end{equation}
+	\begin{equation}
+		0 \leq \tau_{i} \leq 1 \, [N \cdot m] \, para \, i = 1,2.
+	\end{equation}
+	\begin{equation}
+		0 \leq \omega_{i} \leq 8.72 \, [rad/s] \, para \, i = 1,2.
+		\label{eq:zzz}
+	\end{equation}
+	
+	para asegurar que el control trabaje entre límites reales.\\
+	\indent Los pesos del sistema $\alpha$ y $\beta$ correspondientes al seguimiento de trayectoria y la minimización de la velocidad angular del sistema respectivamente se han asignado luego de realizar varias pruebas llegando a los valores que mejores resultados han entregado siendo:
+	\begin{equation}
+		\alpha = 7.5 \, , \, \beta = 1,25
+	\end{equation}
+	
+	\subsubsection*{Análisis de los resultados}
+	
+	Para realizar la simulación se toma una trayectoria del sistema, donde este viaja desde el punto de equilibrio hasta un punto donde ambas articulaciones se encuentran rotadas en 180 grados, lo que es similar a decir que realizan el recorrido completo dentro de sus límites de trabajo, con esto es posible analizar el desempeño del manipulador en el peor escenario, ya que un sobrepico muy grande en estas condiciones podría causar daños al servomotor por conllevar que trabaje a valores angulares mayores de su máximo. Los resultados obtenidos en la posición angular de las articulaciones se muestran en la Figura \figrefblue{fig:C1pos} a continuación:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.65\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 1/C1posicion}
+		\caption{ Posición de las articulaciones en una trayectoria. Caso 1}
+		\label{fig:C1pos}
+	\end{figure}
+	
+	Al simular el sistema sin restricciones adicionales, no se obtienen resultados satisfactorios, ambas articulaciones viajan rápidamente al valor de referencia, sin embargo el sobrepico máximo es del 104.2\% en la primera articulación y 104.4\% en la segunda representando que el servomotor debe viajar hasta los $187.5^\circ$ y $187.9^\circ$ respectivamente por lo que como se menciona anteriormente se puede ocasionar daños a los servomotores. Esto es causado principalmente por las altas velocidades que alcanzan las articulaciones las cuales se muestran en la figura \figrefblue{fig:C1vel} y son resultado de no encontrarse restringidas dentro de la formulación del controlador diseñado.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.65\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 1/C1vel}
+		\caption{ Velocidad de las articulaciones en una trayectoria. Caso 1}
+		\label{fig:C1vel}
+	\end{figure}
+	
+	Estas altas velocidades llegando a los 3 rad/s en la segunda articulación a su vez son resultado de un trabajo nulo sobre las limitaciones de los torques del sistema. A pesar de que el controlador efectivamente trabaja dentro de los rangos que se le impone como condiciones límite ($0 Nm \leq \tau_i \leq 1 Nm$) no se implementa una variación suave lo que provoca variaciones bruscas en la velocidad y por ende sobrepicos en la respuesta temporal a pesar de constar de una respuesta relativamente rápida. La señal de control implementada por el controlador predictivo se muestra en la figura \figrefblue{fig:C1tau} a continuación:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.65\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 1/C1tau}
+		\caption{ Torques ejercidos por las uniones en una trayectoria. Caso 1}
+		\label{fig:C1tau}
+	\end{figure}
+	
+	En la Tabla \ref{tab:Caso_1} se muestran los parámetros de la respuesta temporal del sistema para ambas articulaciones y se realiza la comparación con la respuesta temporal del sistema PID implementado.\\
+	\indent A pesar de que el controlador MPC presenta una respuesta más rápida en su generalidad, estamos hablando de una respuesta físicamente difícil de obtener, y la cual puede traer consigo daños a corto plazo para el sistema implementado, el controlador PID igualmente trabaja con torques elevador pero son menores en comparación con los torques del controlador predictivo, sin embargo ambos superan los valores de torque nominal correspondiente a $0.64 Nm$ para el torque en la articulación base, lo cual presenta sentido físico al ser la unión que soporta todo el sistema y por ende necesita mayor esfuerzo para rotar. Los tiempos de simulación son favorables para el controlador PID, la simulación se realiza en solo \textbf{1.2 segundos} mientras que el controlador predictivo necesita de \textbf{2.98 segundos} para obtener la secuencia de entradas de control que consiguen optimizar al salida.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Comparación de métricas de respuesta temporal entre MPC y PID. Caso 1}
+		\label{tab:Caso_1}
+		\begin{tabular}{lcccc}
+			\toprule
+			\textbf{Parámetro} & \multicolumn{2}{c}{\textbf{Articulación 1}} & \multicolumn{2}{c}{\textbf{Articulación 2}} \\
+			\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+			& MPC & PID & MPC & PID \\
+			\midrule
+			Máxima Sobreelongación (\%) 			& 104.2 & 102.2 & 104.4 & 101.6 \\
+			Tiempo de Máxima Sobreelongación (s) 	& 1.6 	& 2.98 & 0.8 & 2.51 \\
+			Tiempo de Subida (s) 					& 1.004 & 2.45 & 0.43 & 1.89 \\
+			Tiempo de retardo (s) 					& 0.550 & 1.45 & 0.212 & 1.02 \\
+			Error de Estado Estacionario (\%) 		& 0 	& 0.26  & 0 & 0.07 \\
+			Tiempo de Estado Estacionario (s) 		& 2.4 	& 3.45 & 1.6 & 3.12 \\
+			Torque Máximo (N·m) 					& 1 	& 0.89  & 0.394 & 0.75 \\
+			Torque Promedio (N·m) 					& 0.25 	& 0.42  & 0.345 & 0.38 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	Los parámetros mencionados en la tabla son de gran importancia al describir el comportamiento de la respuesta de ambos controladores, la máxima sobreelongación ($M_p$) se describe como la diferencia entre el valor de pico máximo obtenido en la respuesta y el valor de estado estacionario. El tiempo de máxima sobreelongación ($t_p$) es el momento para el cual ocurre el máximo sobrepico. El tiempo de subida ($t_r$) simboliza la demora del sistema para alcanzar el 90\% de su valor de estado estacionario mientras que el tiempo de retardo ($t_d$) representa el valor de tiempo que demora el sistema en alcanzar el 50\% de este valor. El error de estado estacionario ($e_{ss}$) es una magnitud de importancia ya que relaciona la precisión del controlador expresándose como la diferencia entre el valor del sistema en estado estacionario y su valor de referencia. El tiempo de estado estacionario ($t_{ss}$) es la demora del sistema en alcanzar la banda de error de estado estacionario tomada como el 5\% del valor en estado estacionario.
+	
+	\subsection{Análisis con restricciones adicionales}
+	
+	Este segundo análisis más extenso propone el estudio del controlador con la inclusión de nuevas restricciones en su funcionamiento para llevar un acercamiento a la realidad, donde tanto los torques como las velocidades de los servomotores tienen valores topes para evitar un mal funcionamiento del sistema.\\
+	\indent Se incluyen dos nuevas restricciones en esta sección que se tendrán en cuenta en todos los escenarios la cuales se mencionan a continuación:
+	\begin{equation}
+		-0.5 \leq \Delta\omega_{i} \leq 0.5 [rad/s]\, para \, i = 1,2.
+	\end{equation}
+	\begin{equation}
+		-0.05 \leq \Delta\tau_{i} \leq 0.05 \, [N \cdot m] \, para \, i = 1,2.
+		\label{eq:velres}
+	\end{equation}
+	Las restricciones introducidas son de variación de las variables y entradas, con ello se asegura la durabilidad del controlador. Se limita la variación de la velocidad angular de las articulaciones a $\pm 0.5 rad/s$, lo cual representa un 5.73\% de la variación posible del motor, con lo que se garantiza que el manipulador trabaje en valores accesibles. Lo mismo sucede con el torque el cual se limita a un 7.81\% de su valor nominal.\\
+	\indent Trabajando en este sentido se proponen tres escenarios bajo estas condiciones, un primer escenario donde el objetivo estará centrado en maximizar la precisión del controlador en el seguimiento de trayectorias debido a la importancia que esto presenta en la robótica industrial. Un segundo acercamiento guiado a la robustez del controlador y su fortaleza ante perturbaciones externas y un tercer acercamiento donde se realizará el mayor énfasis y se debatirá la minimización del consumo energético del manipulador robótico, para de esta forma disminuir recursos y con ello gastos.
+	
+	\subsubsection{Escenario 1: Precisión del controlador}
+	
+	Se simulan en este escenario dos situaciones similares, con iguales valores de referencia y condiciones iniciales nulas, pero con la diferencia en que en el primer escenario no se restringe la velocidad angular de las articulaciones mientras que en el segundo sí, en ambas simulaciones el torque se encuentra limitado a los valores mencionados en la sección anterior.\\
+	\indent El objetivo de control puede considerarse: \textit{ encontrar los valores de velocidad angular y torque que maximicen la precisión del manipulador robótico afectando lo menos posible la velocidad de su respuesta.}
+	\subsubsection*{Resultados sin restricción de variación de velocidad}
+	
+	Se observa en la figura \figrefblue{fig:C2vel} que a pesar de no haber una limitación existente en la velocidad los picos existentes en ella son menores a los obtenidos en la figura \figrefblue{fig:C1vel} principalmente debido a la limitación existente en los torques del sistema y su estrecha relación entre estas variables.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.65\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 sin velres/vel}
+		\caption{ Velocidad de las articulaciones en el tiempo sin restricción. Caso 2}
+		\label{fig:C2vel}
+	\end{figure}
+	
+	Sin embargo a pesar de que los picos de velocidad angular del sistema disminuyen sigue existiendo un peligroso sobrepico, que incluso al ralentizarse la dinámica del sistema por la restricción de torques se vuelven mayores alcanzando un 117\% del máximo permitido lo que se traduce en que el servomotor debe estar trabajando fuera de su espacio de trabajo por aproximadamente 2 segundos llegando a valores de $210^\circ$, 30 grados por encima de su valor de trabajo  máximo, lo cual es alarmante para la durabilidad del sistema. La segunda articulación sin embargo logra mantenerse en una respuesta sobreamortiguada por lo que su comportamiento es el deseado. La respuesta del sistema se relaciona en la figura \figrefblue{fig:C2pos}:
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.65\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 sin velres/pos}
+		\caption{ Posición de las articulaciones en el tiempo sin restricción de velocidad. Caso 2}
+		\label{fig:C2pos}
+	\end{figure}
+	
+	La gestión de los torques del sistema es mucho más eficiente al incluir la restricción de variación, primeramente los torques máximos disminuyen en un 223.71\% y 109.29\% para la primera y segunda articulación respectivamente sin superar en ningún momento los valores nominales del servomotor empleado y con una distancia segura de estos límites. La acción de control óptima propuesta por el controlador se muestra en la figura \figrefblue{fig:C2tau} .
+
+	\begin{figure}[ht]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 sin velres/t1}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 sin velres/t2}
+		\end{minipage}
+		\caption{Torque ejercido por las uniones en una trayectoria sin restricción de velocidad. Caso 2}
+		\label{fig:C2tau}
+	\end{figure}
+	
+	Para finalizar el análisis sin restricción de velocidad la figura \figrefblue{fig:C2var} verifica que se cumple correctamente la restricción de torque y que en ningún momento se viola que la variación sea $\geq  0.05Nm$. Esto se ha implementado graficando la diferencia entre la acción de control óptima actual y la última acción de control implementada ($u_{k} - u{k-1}$).
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.65\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 sin velres/vart}
+		\caption{ Variación de los torques durante la simulación. Caso 2}
+		\label{fig:C2var}
+	\end{figure}
+	
+	\subsubsection*{Resultados con restricción de variación de velocidad}
+	
+	Al restringir también la variación en la velocidad angular del sistema como se refleja en \eqref{eq:velres} los resultados obtenidos mejoran significativamente. El sistema se ve en la obligación de entregar una nueva respuesta de control para cumplir con la nueva limitación impuesta respondiendo con la acción de control óptima mostrada en la Figura \figrefblue{fig:C2tau2}:
+	
+	\begin{figure}[ht]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 con velres/t1}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 con velres/t2}
+		\end{minipage}
+		\caption{Torque ejercido por las uniones en una trayectoria con restricción de velocidad. Caso 2}
+		\label{fig:C2tau2}
+	\end{figure}
+	
+	Al disminuir la velocidad pico del sistema este ralentiza su dinámica, sin embargo existe la particularidad de que a pesar de presentar tiempos de retardo y subida mayores el tiempo para el cual alcanza la banda de error de estado estacionario se mantiene igual en 4.2 segundos y 3.6 segundos respectivamente para la primera y segunda articulaciones por lo que no se considera que el sistema se ralentice, sino que su respuesta difiere.\\
+	\indent Por otro lado se eliminan completamente los sobrepicos lográndose en ambas ambas articulaciones respuestas sobreamortiguadas, que, a pesar de que ahora existe un error de estado estacionario en ambas articulaciones este es menor de 2\% en ambos casos por lo que se considera despreciable.
+	\indent La figura \figrefblue{fig:C2vel2} representa a su derecha la respuesta en el tiempo de la velocidad del sistema y a su izquierda respuesta de la posición en el tiempo:
+	
+	\begin{figure}[ht]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 con velres/pos}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 2 con velres/vel}
+		\end{minipage}
+		\caption{izq: Posición de las articulaciones en el tiempo, der: Velocidad de las articulaciones en el tiempo. (Con restricción de velocidad). Caso 2}
+		\label{fig:C2vel2}
+	\end{figure}
+	
+	\subsubsection*{Análisis de los resultados de respuesta temporal}
+	
+	Al comparar las respuestas temporales de los controladores implementados lo primero que se hace notar es la eliminación de los sobrepicos en el sistema con restricción de velocidad, lo cual no se logra en ninguno de los otros dos controles. Los tiempos de simulación del controlador MPC sigue siendo mayor, pero disminuye con respecto a la simulación anterior, promediando tiempo de \textbf{2.71 segundos} en ambos controladores, respecto a los \textbf{1.2 segundos} del controlador PID.\\
+	\indent La Tabla \ref{tab:Caso_2} muestra los resultados de respuesta temporal de ambos sistemas, además se incluyen los resultados del controlador PID implementado en la sección anterior para realizar la comparación:
+	
+		\begin{table}[h]
+			\centering
+			\caption{Comparación de métricas de respuesta temporal entre MPC sin restricción de velocidad (MPC-SV), MPC con restricción (MPC-CV) y PID. Caso 2}
+			\label{tab:Caso_2}
+			\begin{tabular}{lcccccc}
+				\toprule
+				\textbf{Parámetro} & \multicolumn{3}{c}{\textbf{Articulación 1}} & \multicolumn{3}{c}{\textbf{Articulación 2}} \\
+				\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+				& MPC-SV & MPC-CV & PID & MPC-SV & MPC-CV & PID \\
+				\midrule
+				$M_p$ (\%) 			& 117.02 & - 	 & 102.2 & - 	 & - 	 & 101.6 \\
+				$t_p$ (s) 			& 3.2 	 & - 	 & 2.98  & - 	 & - 	 & 2.51 \\
+				$t_r$ (s) 			& 2.32   & 3.421 & 2.45  & 1.41  & 2.653 & 1.89 \\
+				$t_d$ (s) 			& 1.687  & 2.104 & 1.45  & 0.796 & 1.472 & 1.02 \\
+				$e_{ss}$ (\%)		& 2 	 & 2 	 & 0.26  & 0.8 	 & 0.75  & 0.07 \\
+				$t_{ss}$ (s) 		& 4.2 	 & 4.2 	 & 3.45  & 3.6 	 & 3.6 	 & 3.12 \\
+				$\tau_{max}$ (N·m) 	& 0.447	 & 0.279 & 0.89  & 0.361 & 0.347 & 0.75 \\
+				$\tau_{prom}$ (N·m) & 0.211	 & 0.198 & 0.42  & 0.323 & 0.3   & 0.38 \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+	Luego del análisis realizado, se considera que, si el objetivo de control es maximizar la precisión y la rapidez en la respuesta del controlador, el controlador predictivo no es la mejor solución ya que los costes computacionales del sistema son mucho mayores y sin embargo la respuesta del sistema, aunque más optima que la obtenida con controladores clásicos, no presenta resultados que sustenten el gasto computacional empleado.
+		
+	\subsubsection{Escenario 2: Robustez del controlador ante perturbaciones}
+	
+	Este escenario centra su atención principalmente en verificar la robustez del controlador implementado. Para ello se somete al sistema a varias pruebas donde es afectado por factores externos, en el primero de estos se someterá a perturbaciones externas aleatorias las cuales se presentarán en forma de pasos escalón en las entradas simulando variaciones bruscas en la corriente de alimentación del sistema lo cual puede conllevar un aumento repentino del torque en el sistema y rampas en las variables de estado del sistema, simulando la acción de algún agente externo que afecte la posición del manipulador durante un período de tiempo.\\
+	\indent Las perturbaciones tienen la siguiente forma:
+	
+	\begin{equation}
+		\Delta u_i(t) = 
+		\begin{cases} 
+			0 & \text{si } t < t_{0,i} \\
+			A_i & \text{si } t_{0,i} \leq t \leq t_{0,i} + d_i \\
+			0 & \text{si } t > t_{0,i} + d_i
+		\end{cases}, \quad i = 1,2
+	\end{equation}
+	\begin{equation}
+		\Delta \theta_j(t) = 
+		\begin{cases} 
+			0 & \text{si } t < t_{1,j} \\
+			m_j(t - t_{1,j}) & \text{si } t_{1,j} \leq t \leq t_{2,j} \\
+			0 & \text{si } t > t_{2,j}
+		\end{cases}, \quad j = 1,2
+	\end{equation}
+	
+	donde $A_i$ es la amplitud del paso escalón en la variable de entrada $i$ la cual varía entre los 0.01 Nm hasta los 0.05 Nm, $d_i$ es la duración del paso y $m_j$ representa la pendiente de la rampa impuesta en la variable de estado $j$ correspondiente a las posiciones de las articulaciones. La duración de las perturbaciones rampa es de 1.5 segundos durante toda la simulación.
+	
+	
+	\subsubsection*{Análisis de los resultados}
+	
+	 La prueba de variación de condiciones iniciales arroja resultados interesantes. El sistema se simuló en cuatro situaciones distintas donde las condiciones iniciales de velocidad angular y posición de las articulaciones varían y con el objetivo de alcanzar un setpoint de $45^\circ$ o 0.785 rad. La primera de estas situaciones fue la más severa, donde el controlador parte de una posición crítica, ya que las articulaciones se encuentran ambas en uno de los límites de trabajo, en este caso $0^\circ$, pero lo que hace la situación crítica es que el controlador parte de esta posición inicial con una velocidad angular contraria al movimiento, por lo que primeramente debe contrarrestar esta velocidad angular inversa y luego perseguir el valor de referencia. En esta situación el sistema durante un período de tiempo no despreciable toma valores que se encuentran fuera del rango de trabajo de los servomotores, debido a que el torque que debe ejercer el sistema para recuperarse en un tiempo menor es mayor que la restricción impuesta. En las demás situaciones el sistema se comporta eficientemente.Las trayectorias resultantes se muestran en la figura \figrefblue{fig:4tray}.
+	 
+	 \begin{figure}[h]
+	 	\centering
+	 	\includegraphics[width=0.9\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 3 VarIni/pos}
+	 	\caption{ Trayectorias generadas con variación de condiciones iniciales. Caso 3}
+	 	\label{fig:4tray}
+	 \end{figure}
+	 
+	 Es necesario destacar que en ninguna de las simulaciones se obtiene una respuesta subamortiguada o con sobrepicos, lo cual verifica la robustez del controlador implementado.
+	
+	 
+	 El análisis de las acciones de control óptimas implementadas por el controlador se presentan en la Figura \figrefblue{fig:4tau}. Se puede observar como en ninguna de las simulaciones los valores de torque máximo sobrepasan los valores nominales del controlador, ni violan las restricciones de variación implementadas.
+	 
+	 \begin{figure}[h]
+	 	\centering
+	 	\includegraphics[width=0.9\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 3 VarIni/tau}
+	 	\caption{ Trayectorias generadas con variación de condiciones iniciales. Caso 3}
+	 	\label{fig:4tau}
+	 \end{figure}
+	 
+	 Con la finalidad de obtener una respuesta acertada sobre los resultados obtenidos se realiza una simulación donde el manipulador recorre cinco trayectorias generadas aletoriamente y es afectado por perturbaciones durante su ejecución, los resultados se exponen en la Figura \figrefblue{fig:Esc2}.\\
+	 \indent Durante la simulación el controlador es afectado por cinco pasos escalón de duración y magnitud variable, a su vez, las variables de estado del sistema se ven afectadas por cinco perturbaciones tipo rampa. Ante todas las perturbaciones el controlador es capaz de responder rápida y efectivamente contrarrestando la perturbación y retornando el sistema al equilibrio.
+	 
+	 \begin{figure}[p]
+	 	\centering
+	 	\includegraphics[width=\textwidth, height=0.9\textheight, keepaspectratio]{Esc2}
+	 	\caption{Resultados generales de la simulación para 10 trayectorias}
+	 	\label{fig:Esc2}
+	 \end{figure}
+	 
+	 \subsubsection*{Análisis de los resultado de respuesta temporal}
+	 
+	 La Tabla \ref{tab:Caso_3} recoge los resultados de respuesta temporal de las cuatro simulaciones realizadas con variación de las condiciones iniciales.
+	 
+	 	\begin{table}[h]
+	 	\centering
+	 	\caption{Comparación de métricas de respuesta temporal entre diferentes simulaciones. Caso 3}
+	 	\label{tab:Caso_3}
+	 	\begin{tabular}{lcccccccc}
+	 		\toprule
+	 		\textbf{Parámetro} & \multicolumn{4}{c}{\textbf{Articulación 1}} & \multicolumn{4}{c}{\textbf{Articulación 2}} \\
+	 		\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+	 		& Sim 1 & Sim 2 & Sim 3 & Sim 4 & Sim 1 & Sim 2 & Sim 3 & Sim 4\\
+	 		\midrule
+	 		$M_p$ (\%) 			& 0.00 	& 0.00 	 & 0.00   & 0.00 	& 0.00	& 0.00 & 0.00  & 0.00\\
+	 		\addlinespace[3pt]
+	 		$t_p$ (s) 			& 0.00 	& 0.00 	 & 0.00   & 0.00 	& 0.00  & 0.00 & 0.00  & 0.00\\
+	 		\addlinespace[3pt]
+	 		$t_r$ (s) 			& 2.524 & 1.839  & 1.568  & 0.83 	& 2.367 & 1.03 & 1.09  & 0.74\\
+	 		\addlinespace[3pt]
+	 		$t_d$ (s) 			& 1.714 & 1.082  & 0.783  & 0.44 	& 1.7   & 0.41 & 0.382 & 0.231\\
+	 		\addlinespace[3pt]
+	 		$e_{ss}$ (\%)		& 1.00	& 1.00	 & 1.1    & 1.1 	& 0.45  & 0.43 & 0.45  & 0.45\\
+	 		\addlinespace[3pt]
+	 		$t_{ss}$ (s) 		& 3.00	& 2.20 	 & 2.40   & 1.15 	& 2.8 	& 1.43 & 1.995 & 0.6\\
+	 		\addlinespace[3pt]
+	 		$\tau_{max}$ (N·m) 	& 0.227	& 0.124  & 0.18   & 0.122 	& 0.17  & 0.27 & 0.172 & 0.17\\
+	 		\addlinespace[3pt]
+	 		$\tau_{prom}$ (N·m) & 0.108	& 0.092  & 0.104  & 0.10 	& 0.147 & 0.17 & 0.166 & 0.168\\
+	 		\bottomrule
+	 	\end{tabular}
+	 \end{table}
+	 
+	 En todas las simulaciones se obtienen respuestas de dinámica rápida ya que los tiempos de subida en todos lo escenarios son menores de los 3.00 segundos manteniendo errores de estado estacionario menores del 2\%. El tiempo de simulación de todas las trayectorias fue de \textbf{10.51 segundos} en su totalidad, promediando \textbf{2.62 segundos} por trayectoria, lo cual simboliza que la variación de las condiciones iniciales no significa un aumento en el costo computacional del sistema ya que los tiempos de simulación coinciden con los tiempos de simulación obtenidos en la implementación con condiciones iniciales nulas.
+	 
+	\subsubsection{Escenario 3: Minimización del consumo energético}
+	
+	El primer escenario analizado estudia el comportamiento del controlador en la búsqueda de precisión, parámetro de elevada importancia en el área que investiga el proyecto. En el escenario siguiente se aborda la robustez del controlador ante la variación de condiciones iniciales y ante perturbaciones externas.\\
+	\indent Este escenario pretende acercar la investigación a la búsqueda de minimización de recursos, siendo en este caso el objeto de estudio el consumo energético. Existen disímiles estudios que abordan este tema como se expone en la sección \secrefblue{sec:PotCons}, sin embargo no se aborda en ellos la aplicación de controladores predictivos en el caso de manipuladores robóticos, mientras que si se aplica en otras esferas persiguiendo objetivos similares.\\
+	\indent Debido a que el objetivo de control actual es: \textit{ encontrar los valores de torque y velocidad angular que minimicen el consumo energético sin afectar grandemente la precisión del controlador}, esto conlleva que la función de costo del sistema debe ser ligeramente modificada para buscar este objetivo.\\
+	\indent La función de coste resultante sería:
+	
+	\begin{equation}
+		\min_{u = \tau_i(k)} \quad J =\sum_{l = 1}^{N} (\sum_{m=1}^{A}(\sum_{n = N_1}^{N_2}  \alpha R_1^2 + \sum_{i = 1}^{N_u} \beta R_2^2 + \gamma R_3^2))
+	\end{equation}
+	
+	donde:
+	\begin{equation}
+		R_1 =  r(k+j|k) - y(k+j|k)
+	\end{equation}
+	\begin{equation}
+		R_2 = \Delta \omega_{l}(k+j-1)
+	\end{equation}
+	\begin{equation}
+		R_3 = \Delta E_{l}(k+j-1)
+	\end{equation}
+	
+	Se incluye el término $R_3$ el cual representa la minimización de la energía del sistema en la cual $\gamma$ es el peso del término y $\Delta E_l$ es la variación de energía del a unión $l$ entre un estado del sistema y el siguiente dada por la expresión \eqrefblue{eq:Energia}.\\
+	\indent En este caso los pesos del sistema se reajustan para darle una mayor importancia al consumo energético quedando distribuido de la siguiente forma luego de realizadas una serie de pruebas:
+	
+	\begin{equation}
+		\alpha = 6.75 \, , \, \beta = 0,25 \, , \, \gamma = 1.65
+	\end{equation}
+	
+	Las restricciones del sistema se mantienen invariables.\\
+	\indent El sistema se somete a tres simulaciones, donde el número de trayectorias que debe recorrer es variable. En el primer escenario se trabajará con una única trayectoria para analizar el desempeño del controlador diseñado una vez que se varían los pesos del sistema. Luego se realizará el análisis para veinte trayectorias, para detectar posibles patrones y situaciones anómalas donde el controlador pueda desempeñarse ineficientemente. Finalmente se realizará una prueba para cincuenta trayectorias, con el cual se analizará como varía el consumo energético del sistema al aumentar el numero de simulaciones y con ello el número de trayectorias que recorre el manipulador.\\
+	\indent Las trayectorias se diseñaron considerando una diversidad de movimientos que incluyen desplazamientos largos, cambios de dirección bruscos y aproximaciones a los límites del espacio de trabajo, lo que proporciona un escenario completo para validar las restricciones energéticas. Entre cada transición de trayectoria, el sistema mantiene un breve período de estabilización para verificar que todas las variables de estado permanezcan dentro de los rangos permitidos antes de iniciar el siguiente movimiento. La concatenación de múltiples trayectorias en una sola ejecución continua permite evaluar no solo el desempeño instantáneo del controlador, sino también su estabilidad y robustez en operación prolongada.
+	\indent Los aspectos energéticos serán abarcados en secciones posteriores al análisis gráfico
+	
+	\subsubsection*{ Resultados para una trayectoria}
+	
+	El análisis energético para una trayectoria entrega un patrón que se repetirá durante simulaciones posteriores. Inicialmente el consumo energético es superior, incluso durante cierto periodo de tiempo el consumo del controlador MPC supera ligeramente al controlador PID, sin embargo, una vez ambos controladores se acercan al estado de equilibrio y llegan al estado permanente, el consumo de energía en reposo de ambos sistemas varia drásticamente, siendo mucho menor en este caso el correspondiente al controlador MPC. Este comportamiento es debido principalmente al empleo de torques menores como se analizará en secciones posteriores con mayor número de simulaciones. La figura \figrefblue{fig:C4ener} entrega los resultados energéticos para esta simulación.
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.7\textwidth]{etapa transitoria}
+		\caption{Consumo energético para una trayectoria}
+		\label{fig:C4ener}
+	\end{figure}
+	
+	\subsubsection*{ Resultados para varias trayectorias}
+	
+	Al incrementar el número de trayectorias el patrón se hace mas evidente,
+	la respuesta del controlador PID presenta picos notables para luego estabilizarse, sin embargo el controlador MPC se mantiene lineal durante toda la simulación, lo que permite el ahorro energético que se busca al minimizar el consumo en la etapa transitoria. La simulación tiene una duración de 400 segundos (20 segundos por trayectoria), mostrándose los resultados en la figura \figrefblue{fig:C4ener2}.\\
+	\indent Al analizar independientemente cada trayectoria es notable la reducción energética obtenida en la mayoría de trayectorias, para la simulación realizada 18 de las 20 trayectorias reportaron un menor consumo energético representando un 90\% del total de trayectorias, por lo que resulta interesante analizar los dos casos (trayectorias 3 y 15) en que no se cumple. Este comportamiento anómalo luego de realizadas varias simulaciones se ha llegado a la conclusión de que se debe en su generalidad a cambios bruscos en el valor de referencia, donde la etapa transitoria es mucho mayor y el controlador PID logra superar en eficiencia al controlador predictivo, aunque levemente. No se presenta ningún caso donde el MPC tenga un consumo mayor de 100 J por encima del consumo empleando el controlador PID en esa misma trayectoria. La Figura \figrefblue{fig:hor2} muestra los resultados obtenidos en consumo energético por trayectoria para esta simulación.
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 4 con 20 tray/Energy}
+		\caption{Consumo energético para veinte trayectorias}
+		\label{fig:C4ener2}
+	\end{figure}
+	
+	La principal causa de este comportamiento en ambos sistemas de control se encuentra al realizar el análisis de torques del sistema, la Figura \figrefblue{fig:tau33} muestra los torques discretizados empleados por ambos controladores. Para realizar esto se ha discretizado la entrada de control del controlador PID al tiempo de muestreo del controlador MPC, para tener en ambos casos una muestra de los torques del sistema. Se obtiene un muestreo de 1000 valores de torque.
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 4 con 20 tray/tau}
+		\caption{Distribución de torques para 20 trayectorias.}
+		\label{fig:tau33}
+	\end{figure}
+	
+	\begin{figure}[p]
+		\centering
+		\includegraphics[width=\textwidth, height=0.9\textheight, keepaspectratio]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 4 con 20 tray/Comp}
+		\caption{Comparación del consumo energético por trayectoria (20 trayectorias).}
+		\label{fig:hor2}
+	\end{figure}
+	
+	En el caso de la articulación base queda mas claro como el controlador MPC logra redistribuir todos sus torques en un rango óptimo, principalmente debido a la restricción de variación impuesta y a la de minimización de torque, mientras que el controlador PID presenta valores más desordenados de torque llegando a los 0.5 Nm cercanos a los valores extremos del servomotor empleado.\\
+	\indent Por otro lado la articulación del brazo se encuentra más distribuida en ambos controladores manteniéndose los rangos de valores del caso anterior en ambos pero con un mayor espectro de torques abarcados en el caso del controlador predictivo.\\
+	\indent Las claras ventajas que hemos expuesto justifican  los costos computacionales del controlador predictivo los cuales se muestran y comparan en la figura \figrefblue{fig:times}.
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 4 con 20 tray/Time}
+		\caption{Costos computacionales para veinte trayectorias}
+		\label{fig:times}
+	\end{figure}
+	
+	El tiempo promedio que demora el algoritmo predictivo en  dictaminar la salida de control óptima para una trayectoria es de aproximadamente \textbf{3.5 segundos} mientras el controlador PID demora de \textbf{1.5 - 2 segundos}, por lo que la demora es casi doble, pero esto no vuelve al algoritmo MPC poco viable, debido a que a pesar de esto brinda otras ventajas no alcanzables por otros controladores que ya han sido expuestas.
+	
+	\subsubsection*{Caso para 50 trayectorias}
+	
+	El caso de cincuenta trayectorias no es mas que una extensión del caso para veinte trayectorias, donde la carga computacional que debe soportar el controlador es mayor, aunque los resultados arrojados son similares a los obtenidos para el caso de 20 como se muestra en la figura \figrefblue{fig:Ener2}:
+	
+	
+	\begin{figure}[htbp!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{C:/Users/LENOVO/Desktop/Respuestas de los sistemas/Caso 4 50 tray/EnerGraf}
+		\caption{Consumo Energético en el tiempo para 50 trayectorias.}
+		\label{fig:Ener2}
+	\end{figure}
+	
+	\subsection{Métrica de Desempeño IACS}
+	
+	Para cuantificar la eficiencia de las estrategias de control empleadas para el manipulador robótico con 2 GDL, se emplea el método de IACS (Integral Absolute Control Signal). Este método cuantifica la habilidad del sistema para ejecutar comandos suavemente mientras lucha por minimizar las desviaciones de la trayectoria deseada, por lo que se hace el método exacto para medir la efectividad de los controladores desempeñados. Un valor pequeño de IACS simboliza una mayor eficiencia energética y una acción de control más suave. Se calcula el IACS siguiendo la siguiente expresión:
+	
+	\begin{equation}
+		IACS = \frac{1}{n}\int_{0}^{t} \abs{u(t)} dt
+	\end{equation}
+	
+	donde $u(t)$ es el torque requerido para mover la unión correspondiente a la posición angular deseada.
+	
+	\begin{table}[h]
+		\centering
+		\caption{IACS para PID y MPC en las articulaciones 1 y 2}
+		\label{tab:performance}
+		\begin{tabular}{lcccc}
+			\toprule
+			Escenario & \multicolumn{2}{c}{PID} & \multicolumn{2}{c}{MPC} \\
+			\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+			& Articulación 1 & Articulación 2 & Articulación 1 & Articulación 2 \\
+			\midrule
+			Trayectoria Única & 0.2122 & 0.0915 & 0.1445 & 0.07263 \\
+			\midrule
+			20 trayectorias & 0.1786 & 0.1105 & 0.1096 & 0.1057 \\
+			\midrule
+			50 trayectorias & 0.187 & 0.132 & 0.103 & 0.122 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	Los resultados arrojados por el análisis IACS son similares a los ya analizados cualitativamente, la mayor optimización de torques se presenta en la articulación base, esto resultado de ser la articulación que soporta el sistema en su totalidad tiene un mayor peso en el consumo energético del manipulador. Por otro lado la articulación del brazo en ambos casos es bastante óptima debido a que no se necesitan grandes esfuerzos de torque para realizar su movimiento.
+	
+	\subsection{Resultados finales del escenario}
+	
+	
+	El análisis exhaustivo de los tres escenarios evaluados permite establecer conclusiones sólidas sobre el desempeño comparativo entre el controlador predictivo (MPC) y el controlador PID convencional. Los resultados obtenidos demuestran que el MPC ofrece ventajas significativas en términos de eficiencia energética, precisión de seguimiento y gestión de esfuerzos de control, aunque con un costo computacional notablemente mayor.\\
+	\indent A continuación la Tabla \ref{tab:comparativa_completa} muestra los distintos resultados obtenidos en forma resumen para los escenarios trabajados.
+		
+	\begin{sidewaystable}[htbp!]
+		\centering
+		\setlength{\tabcolsep}{22pt} % Espacio entre columnas reducido
+		\caption{Comparativa completa MPC vs PID para escenario 3.}
+		\label{tab:comparativa_completa}
+		\begin{tabular}{lcccccc}
+			\toprule
+			\textbf{Parámetro} & \multicolumn{2}{c}{\textbf{Tray. Única}} & \multicolumn{2}{c}{\textbf{20 Tay.}} & \multicolumn{2}{c}{\textbf{50 Tray.}} \\
+			\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} 
+			 & MPC & PID & MPC & PID & MPC & PID \\
+			\midrule
+			\textbf{E. Total (J)}  & 139.56 & 234.32 & 2982.89 & 4852.63 & 8665.34 & 13059.56 \\
+			\addlinespace[8pt]
+			\textbf{Efic. (rad/J)} & 0.009548 & 0.0035 & 0.0031 & 0.0030 & 0.00268 & 0.002522 \\
+			\addlinespace[8pt]
+			\textbf{Pot. Mx (W)} & 25.43 & 112.5 & 31.86 & 88.3 & 38.59 & 94.3 \\
+			\addlinespace[8pt]
+			\textbf{Tq Mx1 (N·m)}  & 0.19 & 0.2448 & 0.2625 & 0.4903 & 0.2796 & 0.4903 \\
+			\addlinespace[8pt]
+			\textbf{Tq Mx2 (N·m)} & 0.228 & 0.0792 & 0.3294 & 0.4903 & 0.3211 & 0.4903 \\
+			\addlinespace[8pt]
+			\textbf{Tq Md1 (N·m)}  & 0.12 & 0.16 & 0.175 & 0.31 & 0.184 & 0.324 \\
+			\addlinespace[8pt]
+			\textbf{Tq Md2 (N·m)}  & 0.142 & 0.05 & 0.22 & 0.33 & 0.205 & 0.326 \\
+			\addlinespace[8pt]
+			\textbf{Error promedio $\theta_1$(rad)}  & 0.0161 & 0.086 & 0.0119 & 0.064 & 0.0143 & 0.0775 \\
+			\addlinespace[8pt]
+			\textbf{Error promedio $\theta_2$(rad)}  & 0.0056 & 0.04 & 0.0042 & 0.0307 & 0.0046 & 0.0332 \\
+			\addlinespace[8pt]
+			\textbf{T. Est. (s)}  & 3.2 & 1.53 & 2.78 & 1.89 & 3.06 & 1.58 \\
+			\addlinespace[8pt]
+			\textbf{B. Cons. (<300J)}  & 1 & 1 & 19 & 11 & 45 & 29 \\
+			\addlinespace[8pt]
+			\textbf{A. Cons. (>300J)}  & 0 & 0 & 1 & 9 & 5 & 21 \\
+			\addlinespace[8pt]
+			\bottomrule
+		\end{tabular}
+		\vspace{2mm}
+		\footnotesize
+		\\
+		\textbf{Notas:} 
+		\begin{itemize}[noitemsep,leftmargin=2mm]
+		\item Abreviaturas: E.=Energía, Pot.=Potencia, Mx=Máx, Md=Prom, Tq=Torque, Est.=Establecimiento, Cons.=Consumo, T.=Tiempo B.=Bajo A.=Alto
+		\end{itemize}
+	\end{sidewaystable}
+	
+	La tabla muestra un resumen cuantitativo de las simulaciones realizadas en el presente escenario. Se llega a estos resultados realizando una serie de simulaciones en cada uno de los casos y promediando los resultados obtenidos.\\
+	\indent Como se ha mostrado a lo largo de la sección el controlador predictivo supera contundentemente el controlador PID en términos energéticos en todos los casos. Para una única trayectoria se presenta una reducción energética del 67.9\% aunque este valor decrece hasta el 33.8\% para veinte trayectorias y 38.5\% para cincuenta trayectorias, por lo que se asume que la reducción en el consumo energético rondará el rango de 30-40\% para mayor número de trayectorias.\\
+	\indent La eficiencia energética refiere la relación entre el trabajo útil realizado y la energía consumida para lograr ese trabajo. El controlador MPC logra una mejora en la eficiencia del 3.8\% para el segundo caso, elevándose hasta un 6.3\% en el último caso, lo cual son resultados satisfactorios, y muestran un incremento sustancial con el aumento de trayectorias realizadas por el manipulador.\\
+	\indent Resultado de esta mejora en los parámetros energéticos el número de trayectorias con bajo consumo energético es totalmente diferente en ambos controladores donde para el último caso se presentan 45 trayectorias como promedio en el controlador predictivo con un consumo medio-bajo contra las 29 trayectorias promedio obtenidas por el controlador PID.\\
+	\indent Como se ha explicado anteriormente los costos computacionales son mayores para el controlador predictivo en todos los escenarios pero esto se opaca por la eficiencia del controlador en la búsqueda de la minimización energética.
+	
+	
+	%===========Capitulo 4================%
+	\clearpage
+	\addcontentsline{toc}{section}{Capítulo 4: Análisis económico de la investigación.}
+	\section*{Capítulo 4} 
+	\setcounter{equation}{0} 
+	\setcounter{section}{4}
+	\setcounter{subsection}{0}
+	\section*{Cálculo del costo total del proyecto}
+	
+	\subsection{Introducción al Capítulo. Importancia del cálculo del costo total}
+	
+	El presente capítulo centra su atención en la realización del análisis económico del proyecto. Con este se garantiza el control estricto sobre el capital invertido y se evita su derroche. Para su realización se tienen en cuenta todos los gastos relacionados con la investigación mediante conceptos relacionados a aspectos económicos.
+	
+	\subsection{Costo total del proyecto de tesis}
+	\label{sec:4.2}
+	El costo total del proyecto se presenta como la suma de los costos asociados directamente al producto terminado o con su elaboración (costos directos) y los costos que no pueden ser aplicados a un producto en específico (costos indirectos).
+	\begin{equation}
+		CT = CD + CI
+	\end{equation}
+	
+	Los costos directos, a su vez, representan la suma de los salarios básicos (SB), salarios complementarios (SC), el seguro social (SS), medios o materiales directos (MD), dietas y pasajes (DP) y otros gastos (OG) como se expresa a continuación.
+	\begin{equation}
+		CD = SB + SC + SS + MD + DP + OG
+	\end{equation}
+	
+	Por otro lado los costos indirectos representando el gasto por electricidad consumida, administración, instalaciones y otros. Conociendo el coeficiente de gastos para un departamento el cual es de 0.84 respecto a los salarios básicos se tiene que:
+	
+	\begin{equation}
+		CI = 0.84 \cdot SB
+		\label{eq:CI}
+	\end{equation}
+	
+	\subsection{Cálculo del costo total del proyecto}
+	
+	Partiendo de las expresiones planteadas en la sección \secrefblue{sec:4.2} se calcula el costo directo empleado en el proyecto.\\
+	\indent El salario básico (SB) se obtiene a través de la expresión \eqrefblue{eq:SB} donde $A_i$ representa las horas dedicadas por participante y $B_i$ representa el salario por hora de cada participante, siendo $n$ el número total de participantes del proyecto de tesis.
+	
+	\begin{equation}
+		SB = \sum_{i=1}^{n} A_i \cdot B_i
+		\label{eq:SB}
+	\end{equation}
+	
+	En el proyecto de tesis participan dos personas, la tabla \ref{tab:salarios} se muestra la relación de los participantes con sus datos correspondientes. Para los cálculos se toman como laborables 24 días al mes según la legislación cubana y para hallar el salario por hora de cada participante se obtiene la relación de su salario entre la cantidad de días dedicados al trabajo en el mes, multiplicado por 8, si se tiene en cuenta como promedio 8 horas diarias de trabajo.
+	
+	
+	\begin{table}[h]
+		\centering
+		\caption{Salario básico de los participantes del proyecto}
+		\label{tab:salarios}
+		\begin{tabular}{lrrrr}
+			\toprule
+			\textbf{Participantes} & \textbf{Salario} & $\boldsymbol{A_i}$ & $\boldsymbol{B_i}$ & $\boldsymbol{A_iB_i}$ \\
+			& \textbf{(MN)} & \textbf{(horas)} & \textbf{(MN/hora)} & \textbf{(MN)} \\
+			\midrule
+			Dr. Ing. Ana Isabel González Santos & 7936 & 80 & 41.3 & 3304 \\
+			Est. Adriano Alberto Spinola Olivares & 100 & 600 & 0.52 & 312 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		\footnotesize
+		\textbf{Nota:} MN = Moneda Nacional. 
+	\end{table}
+	
+	A partir de los datos de la tabla \ref{tab:salarios} es posible obtener el valor de SB planteado obteniéndose:
+	
+	\begin{equation}
+		SB = A_1 \cdot B_1 + A_2 \cdot B_2 = 3616 \, MN
+	\end{equation}
+	
+	A partir del valor de salario básico se obtienen los términos restantes para la obtención del costo directo.\\
+	\indent El salario complementario (SC) se define como el 9.09\% del salario básico que se destina para el pago de vacaciones, obteniéndose:
+	
+	\begin{equation}
+		SC = 0.0909 \cdot SB = 328.96 \, MN
+	\end{equation}
+	
+	La seguridad social (SS) representa el 5\% de la suma de los salarios básicos y complementarios siendo:
+	
+	\begin{equation}
+		SS = 0.05 \cdot (SB+SC) = 197.23 \, MN
+	\end{equation}
+	
+	Tanto para materiales directos (MD) como para dietas y pasajes (DP) no se destinan gastos por lo que se tiene que:
+	
+	\begin{equation}
+		MD = 0 \, MN \, , \, DP = 0 \, MN
+	\end{equation}
+	
+	Finalmente entran en consideración otros gastos, entrando en esta sección el tiempo de máquina empleado en la elaboración del proyecto el cual asciende a las 600 horas, planteando un costo por hora de 10 MN se obtiene:
+	
+	\begin{equation}
+		OG = 600 \cdot 10 \, MN  = 6000 \, MN
+	\end{equation}
+	
+	por lo tanto el costo directo final del proyecto se plantea como:
+	
+	\begin{equation}
+		CD = 3616 + 328.96 + 197.23 + 6000 = 10142.19 \, MN
+	\end{equation}
+	
+	Los costos indirectos se obtienen a partir de la expresión \eqrefblue{eq:CI} siendo:
+	
+	\begin{equation}
+		CI = 0.84 \cdot 3616 = 3037.44 \, MN
+	\end{equation}
+	
+	Luego el costo total del proyecto será el total de los costos directos e indirectos de la investigación:
+	
+	\begin{equation}
+		CT = 3037.44 + 10142.19 = 13179.63 \, MN
+	\end{equation}
+	
+	\subsection{Impacto del proyecto}
+	
+	La realización de este proyecto representa un avance significativo para el grupo de investigación en Control Predictivo No Lineal, ya que el controlador diseñado no solo consolida los fundamentos teóricos de esta potente metodología, sino que también amplía su campo de aplicación a nuevas áreas del conocimiento. En este caso, su implementación en el ámbito de la robótica supone un aporte innovador, dado que las técnicas de control predictivo no han sido explotadas en su totalidad para resolver problemas complejos en este campo. La capacidad del controlador para manejar restricciones, optimizar el desempeño y adaptarse a dinámicas no lineales lo convierte en una herramienta prometedora para el desarrollo de sistemas robóticos más inteligentes y autónomos.\\
+	\indent La implementación del controlador en sistemas físicos no solo valida su robustez teórica, sino que también genera beneficios económicos tangibles. Al optimizar el funcionamiento de estos sistemas, se logra un uso más eficiente de los recursos, reduciendo el consumo energético y minimizando el desgaste de los componentes. Esto se traduce en una mayor sostenibilidad operativa, menores costos de mantenimiento y una prolongación de la vida útil de los equipos, lo que resulta especialmente relevante en aplicaciones industriales y de automatización. Así, el proyecto no solo contribuye al avance científico, sino que también ofrece soluciones prácticas con un impacto positivo en la economía y el medio ambiente.
+	\clearpage
+	
+		\addcontentsline{toc}{section}{Conclusiones}
+	\section*{Conclusiones}
+	
+	Con la realización del presente trabajo de tesis se puede afirmar que se logró satisfactoriamente el cumplimiento de los objetivos propuestos, por lo que la hipótesis se confirma como solución para el problema científico planteado, arribando a las siguientes conclusiones:
+	
+	\begin{itemize}
+		\item El método iterativo de Newton-Euler para la obtención del modelo dinámico presenta ventajas computacionales destacables con respecto al método Lagrangiano.
+		\item El modelo lineal obtenido representa correctamente las dinámicas del sistema no lineal, pudiendo ser utilizado en el proyecto sin alterar grandemente los resultados finales.
+		\item El diseño del controlador desarrollado demuestra que el CPBM es una herramienta viable y robusta para sistemas robóticos con dinámicas no lineales y restricciones operativas. 
+		\item Se extendió el marco teórico del MPC al incorporar estrategias de optimización en tiempo real adaptadas a la robótica centradas en optimización energética, superando limitaciones de enfoques tradicionales como el control PID.
+		\item El proyecto evidenció que el MPC puede mejorar significativamente la precisión en el seguimiento de trayectorias y la estabilidad en robots sujetos a perturbaciones externas.
+		\item La optimización energética lograda con el controlador reduce el consumo en hasta un 60\% respecto a métodos convencionales, impactando positivamente en costos operativos a largo plazo.
+		\item La minimización del desgaste mecánico mediante perfiles de control suaves logrados a través de restricciones impuestas sobre los torques del sistema prolonga la vida útil de los actuadores, reduciendo mantenimientos no planificados.
+		\item El análisis IACS entrega una medida cuantitativa de la mejora energética del sistema con respecto al controlador PID.
+			
+	\end{itemize}
+	
+	\clearpage
+	
+	\addcontentsline{toc}{section}{Recomendaciones}
+	\section*{Recomendaciones}
+	
+	Como trabajo futuro y continuación de esta tesis se recomiendan continuar profundizando en los siguientes temas:
+	
+	\begin{itemize}
+
+	\item La dependencia de modelos matemáticos precisos sigue siendo un desafío; se recomienda explorar integraciones con aprendizaje automático para estimación de parámetros en tiempo real.
+	\item Futuras investigaciones podrían escalar el controlador a arquitecturas multi-robot, evaluando su desempeño en tareas cooperativas bajo comunicación limitada.
+	
+	\end{itemize}
+	%===============Referencias=================
+	\clearpage
+	\addcontentsline{toc}{section}{Referencias}
+	\bibliography{references} 
+	\bibliographystyle{apalike}
+
+
+	%============ ANEXOS ==================%
+	\clearpage
+	\addcontentsline{toc}{section}{Anexos}
+	\section*{Anexos}
+	\begin{anexo}[h]
+		\centering
+		\begin{minipage}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{Script Controlabilidad}
+			\caption{Script para verificar controlabilidad del modelo en espacio de estados.}
+			\label{anexo:Script1}
+		\end{minipage}
+		\hfill
+		\begin{minipage}[t]{0.4\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{NewtonEuler}
+			\caption{Algoritmo recursivo de Newton Euler para uniones Revolutivas}
+			\label{anexo:AnexoNE}
+		\end{minipage}
+	\end{anexo}
+	
+\end{document}
